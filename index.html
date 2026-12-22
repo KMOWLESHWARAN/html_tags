@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML tags</title>
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-surface: #111827;
+      --bg-elevated: #172033;
+      --bg-code: #080c14;
+      --border: #1f2937;
+      --border-hover: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-purple: #c084fc;
+      --accent-rose: #fb7185;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 10%, rgba(129, 140, 248, 0.08) 0%, transparent 40%);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    .hero {
+      padding: 40px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-title-group {
+      min-width: 0;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .count-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    /* Sticky Search & Filter Toolbar */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+      min-width: 0;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .pill-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    /* Main Strict Responsive Grid */
+    main {
+      padding: 28px 0 60px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Individual Card */
+    .tag-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tag-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .tag-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .tag-card.hidden {
+      display: none;
+    }
+
+    /* Card Header */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .tag-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-code);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .tag-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .cat-badge {
+      flex-shrink: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .cat-text { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.25); }
+    .cat-forms { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.25); }
+    .cat-media { background: rgba(192, 132, 252, 0.12); color: #d8b4fe; border-color: rgba(192, 132, 252, 0.25); }
+    .cat-structure { background: rgba(129, 140, 248, 0.12); color: #a5b4fc; border-color: rgba(129, 140, 248, 0.25); }
+    .cat-utility { background: rgba(251, 191, 36, 0.12); color: #fcd34d; border-color: rgba(251, 191, 36, 0.25); }
+
+    /* Card Body (flex: 1 keeps bottom code blocks aligned across rows) */
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .card-meta p {
+      margin: 0;
+    }
+
+    .card-meta strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Preview Box */
+    .preview-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #0d1320;
+      border: 1px solid #1e293b;
+      min-width: 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+    }
+
+    .section-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+    }
+
+    /* Code Block */
+    .code-box {
+      margin-top: auto;
+      border-radius: var(--radius-md);
+      background: var(--bg-code);
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: rgba(30, 41, 59, 0.45);
+      border-bottom: 1px solid #1e293b;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    /* Syntax Tokens */
+    .tok-tag { color: #38bdf8; }
+    .tok-attr { color: #c084fc; }
+    .tok-val { color: #34d399; }
+    .tok-comment { color: #64748b; font-style: italic; }
+
+    /* Input Types Sub-Grid (inside full-width <input> card) */
+    .inputs-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .input-subcard {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .input-subcard label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .demo-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--bg-code);
+      border: 1px solid #334155;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .demo-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .demo-btn {
+      appearance: none;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      background: var(--accent-indigo);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .demo-btn:hover {
+      background: #6366f1;
+    }
+
+    .demo-btn:active {
+      transform: scale(0.97);
+    }
+
+    .demo-btn-secondary {
+      background: #1e293b;
+      color: var(--text-secondary);
+      border: 1px solid #334155;
+    }
+
+    .demo-btn-secondary:hover {
+      background: #334155;
+      color: var(--text-primary);
+    }
+
+    /* Demo Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+
+    .demo-table th {
+      background: #1e293b;
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .demo-table td {
+      padding: 8px 12px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #334155;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--text-primary);
+      font-size: 1.05rem;
+    }
+
+    /* Interactive Mock Video Player */
+    .mock-video {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      background: #060911;
+    }
+
+    .mock-video-screen {
+      position: relative;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #083344 100%);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .mock-video-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .mock-video-play:hover {
+      transform: scale(1.08);
+      background: rgba(56, 189, 248, 0.35);
+    }
+
+    .mock-video-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .mock-progress {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: #334155;
+      overflow: hidden;
+    }
+
+    .mock-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-cyan);
+      transition: width 0.25s linear;
+    }
+
+    /* Native Details Accordion */
+    .demo-details {
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .demo-details summary {
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .demo-details summary:hover {
+      background: var(--bg-elevated);
+    }
+
+    .demo-details p {
+      margin: 0;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      background: #0b0f19;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 14px;
+      }
+      .tag-card {
+        padding: 16px;
+      }
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .search-box {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-title-group">
+          <h1>HTML tags</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Search & Filter Toolbar -->
+  <div class="toolbar-wrap">
+    <div class="container">
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search by tag, category, or purpose..."
+            aria-label="Search HTML tags"
+          />
+        </div>
+
+        <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter tags by category">
+          <button type="button" class="pill-btn active" data-cat="All">All</button>
+          <button type="button" class="pill-btn" data-cat="Text">Text</button>
+          <button type="button" class="pill-btn" data-cat="Media">Media</button>
+          <button type="button" class="pill-btn" data-cat="Forms">Forms</button>
+          <button type="button" class="pill-btn" data-cat="Structure">Structure</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <main class="container">
+    <div class="cards-grid" id="cards-grid"></div>
+
+    <div class="empty-state" id="empty-state">
+      <h3>No matching tags found</h3>
+      <p>Try a different search term or reset your category filter.</p>
+      <button type="button" class="demo-btn" id="reset-filters-btn" style="margin-top: 10px;">Reset Filters</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      100% self-contained HTML5, CSS3 &amp; Vanilla JS — zero external dependencies.
+    </div>
+  </footer>
+
+  <script>
+    // Offline inline SVG image for <img> preview
+    const OFFLINE_SVG_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="520" height="190" viewBox="0 0 520 190">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="50%" stop-color="#1e1b4b"/>
+            <stop offset="100%" stop-color="#083344"/>
+          </linearGradient>
+        </defs>
+        <rect width="520" height="190" rx="10" fill="url(#bg)"/>
+        <circle cx="420" cy="50" r="24" fill="#38bdf8" opacity="0.25"/>
+        <path d="M0 155 L140 90 L260 140 L370 75 L520 160 L520 190 L0 190 Z" fill="#818cf8" opacity="0.28"/>
+        <path d="M0 168 L160 120 L300 160 L430 110 L520 172 L520 190 L0 190 Z" fill="#38bdf8" opacity="0.25"/>
+        <text x="260" y="92" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-weight="700" font-size="20">Offline SVG Image</text>
+        <text x="260" y="118" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">&lt;img src="data:image/svg+xml..." alt="..."&gt;</text>
+      </svg>
+    `);
+
+    // Safe inline HTML document for <iframe> srcdoc preview
+    const IFRAME_SRCDOC = `<!DOCTYPE html><html><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0f19;color:#f8fafc;font-family:system-ui,sans-serif}.card{padding:12px 18px;border:1px solid #334155;border-radius:10px;background:#111827;text-align:center}strong{color:#38bdf8;font-size:13px;display:block;margin-bottom:3px}span{font-size:11px;color:#cbd5e1}</style></head><body><div class="card"><strong>Mini Embedded Page</strong><span>Loaded cleanly via srcdoc</span></div></body></html>`;
+
+    const CAT_CLASS = {
+      'Text': 'cat-text',
+      'Media': 'cat-media',
+      'Forms': 'cat-forms',
+      'Structure': 'cat-structure'
+    };
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightHtml(code) {
+      return escapeHtml(code)
+        .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-comment">$1</span>')
+        .replace(/(&lt;\/?[a-zA-Z0-9-]+)([\s\S]*?)(\/?&gt;)/g, (_, open, attrs, close) => {
+          const colored = attrs
+            .replace(/(\s+[a-zA-Z0-9:-]+)(=)("[^"]*")/g, '<span class="tok-attr">$1</span>$2<span class="tok-val">$3</span>')
+            .replace(/(\s+(?:controls|required|checked|disabled|selected|multiple|readonly|open))(?=\s|\/?$)/g, '<span class="tok-attr">$1</span>');
+          return `<span class="tok-tag">${open}</span>${colored}<span class="tok-tag">${close}</span>`;
+        });
+    }
+
+    const TAGS = [
+      // 1. h1 - h6
+      {
+        tag: '<h1> – <h6>',
+        name: 'Headings',
+        category: 'Text',
+        purpose: 'Defines six levels of section headings from most important (<h1>) to least important (<h6>).',
+        usage: 'Use one <h1> for the main title, then nest <h2>–<h6> in order.',
+        code: `<h1>Main Page Title</h1>
+<h2>Section Heading</h2>
+<h3>Subsection</h3>
+<h4>Card Title</h4>
+<h5>Small Heading</h5>
+<h6>Caption Heading</h6>`,
+        preview: `
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="font-size:1.35rem;font-weight:800;color:#f8fafc;">H1 — Main Page Title</div>
+            <div style="font-size:1.15rem;font-weight:700;color:#e2e8f0;">H2 — Section Heading</div>
+            <div style="font-size:1.0rem;font-weight:600;color:#cbd5e1;">H3 — Subsection</div>
+            <div style="font-size:0.9rem;font-weight:600;color:#94a3b8;">H4 — Card Title</div>
+            <div style="font-size:0.8rem;font-weight:500;color:#94a3b8;">H5 — Small Heading</div>
+            <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">H6 — Caption Heading</div>
+          </div>
+        `
+      },
+      // 2. p
+      {
+        tag: '<p>',
+        name: 'Paragraph',
+        category: 'Text',
+        purpose: 'Groups readable sentences into a distinct block of body text with default spacing.',
+        usage: 'Use <p> for normal text instead of stacking multiple <br> tags.',
+        code: `<p>HTML structures content on the web.</p>
+<p>Each paragraph starts on a new line.</p>`,
+        preview: `
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:0.85rem;color:#cbd5e1;">
+            <p style="margin:0;">HTML structures content on the web so browsers can display it clearly.</p>
+            <p style="margin:0;">Each <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;p&gt;</code> element creates its own spaced block.</p>
+          </div>
+        `
+      },
+      // 3. br
+      {
+        tag: '<br>',
+        name: 'Line Break',
+        category: 'Text',
+        purpose: 'Inserts a single forced line break inside text.',
+        usage: 'Great for addresses or short lines where you do not want extra paragraph space.',
+        code: `<p>
+  42 Marina Beach Road<br>
+  Chennai, Tamil Nadu<br>
+  India
+</p>`,
+        preview: `
+          <p style="margin:0;font-size:0.85rem;color:#e2e8f0;line-height:1.6;">
+            42 Marina Beach Road<br>
+            Chennai, Tamil Nadu<br>
+            India
+          </p>
+        `
+      },
+      // 4. hr
+      {
+        tag: '<hr>',
+        name: 'Horizontal Rule',
+        category: 'Text',
+        purpose: 'Draws a horizontal divider line to separate sections or topics.',
+        usage: 'Use <hr> whenever you want a simple visual break between blocks of content.',
+        code: `<p>Section One: Setup</p>
+<hr>
+<p>Section Two: Launch</p>`,
+        preview: `
+          <div style="font-size:0.85rem;">
+            <div style="color:#f8fafc;font-weight:600;">Section One: Setup</div>
+            <hr style="border:none;border-top:1px solid #334155;margin:10px 0;" />
+            <div style="color:#38bdf8;font-weight:600;">Section Two: Launch</div>
+          </div>
+        `
+      },
+      // 5. span
+      {
+        tag: '<span>',
+        name: 'Inline Container',
+        category: 'Text',
+        purpose: 'A generic inline wrapper that lets you style a small part of text without starting a new line.',
+        usage: 'Use <span> to highlight words, prices, or status badges inside a sentence.',
+        code: `<p>
+  Plan: <span>Pro</span> — Save 40% today.
+</p>`,
+        preview: `
+          <p style="margin:0;font-size:0.86rem;color:#cbd5e1;">
+            Plan: <span style="padding:2px 8px;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-size:0.75rem;font-weight:600;">Pro</span> —
+            Save <span style="color:#38bdf8;font-weight:700;">40%</span> without breaking the line.
+          </p>
+        `
+      },
+      // 6. input (FULL WIDTH CARD)
+      {
+        tag: '<input>',
+        name: 'User Input (All 11 Common Types)',
+        category: 'Forms',
+        fullWidth: true,
+        purpose: 'The core form control. Changing the type attribute adapts it for text, passwords, dates, colors, sliders, files, and choices.',
+        usage: 'Change type to match the kind of data you want the user to enter.',
+        code: `<input type="text" placeholder="Enter name">
+<input type="password" placeholder="Password">
+<input type="email" placeholder="you@example.com">
+<input type="number" value="42">
+<input type="date">
+<input type="checkbox" checked> Agree
+<input type="radio" name="plan" checked> Free
+<input type="range" value="65">
+<input type="color" value="#38bdf8">
+<input type="file">
+<input type="submit" value="Send">`,
+        preview: `
+          <div class="inputs-subgrid">
+            <div class="input-subcard">
+              <label for="i-text">type="text"</label>
+              <input id="i-text" class="demo-input" type="text" placeholder="Enter name" />
+            </div>
+            <div class="input-subcard">
+              <label for="i-pass">type="password"</label>
+              <input id="i-pass" class="demo-input" type="password" value="secret123" />
+            </div>
+            <div class="input-subcard">
+              <label for="i-email">type="email"</label>
+              <input id="i-email" class="demo-input" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="input-subcard">
+              <label for="i-num">type="number"</label>
+              <input id="i-num" class="demo-input" type="number" value="42" />
+            </div>
+            <div class="input-subcard">
+              <label for="i-date">type="date"</label>
+              <input id="i-date" class="demo-input" type="date" style="color-scheme:dark;" />
+            </div>
+            <div class="input-subcard">
+              <label>type="checkbox"</label>
+              <label style="color:#e2e8f0;font-family:var(--font-sans);font-weight:500;justify-content:flex-start;gap:8px;padding-top:6px;cursor:pointer;">
+                <input type="checkbox" checked style="accent-color:#34d399;width:15px;height:15px;" />
+                Enable notifications
+              </label>
+            </div>
+            <div class="input-subcard">
+              <label>type="radio"</label>
+              <div style="display:flex;gap:14px;padding-top:6px;font-size:0.82rem;color:#e2e8f0;">
+                <label style="color:#e2e8f0;font-family:var(--font-sans);font-weight:500;gap:5px;cursor:pointer;"><input type="radio" name="plan-demo" checked style="accent-color:#818cf8;" /> Free</label>
+                <label style="color:#e2e8f0;font-family:var(--font-sans);font-weight:500;gap:5px;cursor:pointer;"><input type="radio" name="plan-demo" style="accent-color:#818cf8;" /> Pro</label>
+              </div>
+            </div>
+            <div class="input-subcard">
+              <label for="i-range"><span>type="range"</span><span id="range-out" style="color:#34d399;">65%</span></label>
+              <input id="i-range" type="range" min="0" max="100" value="65" style="width:100%;accent-color:#38bdf8;margin-top:8px;" />
+            </div>
+            <div class="input-subcard">
+              <label for="i-color"><span>type="color"</span><span id="color-out" style="color:#cbd5e1;">#38bdf8</span></label>
+              <input id="i-color" type="color" value="#38bdf8" style="width:100%;height:34px;border:1px solid #334155;border-radius:6px;background:#080c14;cursor:pointer;" />
+            </div>
+            <div class="input-subcard">
+              <label for="i-file">type="file"</label>
+              <input id="i-file" type="file" style="width:100%;font-size:0.75rem;color:#cbd5e1;" />
+            </div>
+            <div class="input-subcard">
+              <label>type="submit"</label>
+              <input type="submit" value="Send" class="demo-btn" style="background:#10b981;color:#052e16;width:100%;" />
+            </div>
+          </div>
+        `
+      },
+      // 7. button
+      {
+        tag: '<button>',
+        name: 'Clickable Button',
+        category: 'Forms',
+        purpose: 'Triggers an action when clicked, such as submitting a form or running JavaScript.',
+        usage: 'Put short, clear action text inside the button tags.',
+        code: `<button>Click Me</button>`,
+        preview: `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <button type="button" class="demo-btn" id="demo-counter-btn">Click Me</button>
+            <button type="button" class="demo-btn demo-btn-secondary" id="demo-counter-reset">Reset</button>
+            <span id="demo-counter-out" style="font-family:var(--font-mono);font-size:0.8rem;color:#38bdf8;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);padding:4px 10px;border-radius:6px;">Clicks: 0</span>
+          </div>
+        `
+      },
+      // 8. img
+      {
+        tag: '<img>',
+        name: 'Image',
+        category: 'Media',
+        purpose: 'Displays an image on the webpage.',
+        usage: 'Use src for the image path and alt for a short text description.',
+        code: `<img src="image.jpg" alt="Description">`,
+        preview: `
+          <img src="${OFFLINE_SVG_IMG}" alt="Offline SVG landscape illustration" style="width:100%;height:140px;object-fit:cover;border-radius:8px;display:block;border:1px solid #334155;" />
+        `
+      },
+      // 9. video
+      {
+        tag: '<video>',
+        name: 'Video Player',
+        category: 'Media',
+        purpose: 'Embeds a video player directly on the webpage.',
+        usage: 'Add the controls attribute so users can play, pause, and adjust volume.',
+        code: `<video src="video.mp4" controls></video>`,
+        preview: `
+          <div class="mock-video">
+            <div class="mock-video-screen" id="mock-video-screen">
+              <button type="button" class="mock-video-play" id="mock-video-play" aria-label="Play or pause demo video">▶</button>
+              <span id="mock-video-status" style="margin-top:8px;font-family:var(--font-mono);font-size:0.72rem;color:#cbd5e1;">video.mp4 • Ready</span>
+            </div>
+            <div class="mock-video-controls">
+              <span id="mock-video-time">0:00 / 0:10</span>
+              <div class="mock-progress"><div class="mock-progress-bar" id="mock-progress-bar"></div></div>
+              <span>HD</span>
+            </div>
+          </div>
+        `
+      },
+      // 10. a
+      {
+        tag: '<a>',
+        name: 'Anchor / Hyperlink',
+        category: 'Text',
+        purpose: 'Creates a clickable link to another webpage or section.',
+        usage: 'Put the destination URL inside the href attribute.',
+        code: `<a href="https://example.com">Visit site</a>`,
+        preview: `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+            <a href="#top" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:0.84rem;font-weight:600;">
+              Jump to Top ↑
+            </a>
+            <a href="https://example.com" style="color:#cbd5e1;font-size:0.84rem;text-underline-offset:4px;">
+              Visit site
+            </a>
+          </div>
+        `
+      },
+      // 11. iframe
+      {
+        tag: '<iframe>',
+        name: 'Inline Frame',
+        category: 'Media',
+        purpose: 'Embeds another HTML page inside the current webpage.',
+        usage: 'Use the src attribute to point to the page you want to embed.',
+        code: `<iframe src="page.html"></iframe>`,
+        preview: `
+          <iframe srcdoc="${escapeHtml(IFRAME_SRCDOC)}" style="width:100%;height:110px;border:1px solid #334155;border-radius:8px;background:#0b0f19;"></iframe>
+        `
+      },
+      // 12. table
+      {
+        tag: '<table>',
+        name: 'Data Table',
+        category: 'Structure',
+        purpose: 'Displays data in rows and columns using <tr>, <th>, and <td>.',
+        usage: 'Use tables for structured data like schedules, prices, or scores.',
+        code: `<table>
+  <tr>
+    <th>Tag</th>
+    <th>Display</th>
+  </tr>
+  <tr>
+    <td>&lt;div&gt;</td>
+    <td>Block</td>
+  </tr>
+</table>`,
+        preview: `
+          <div class="table-wrap">
+            <table class="demo-table">
+              <thead>
+                <tr><th>Tag</th><th>Display</th><th>Role</th></tr>
+              </thead>
+              <tbody>
+                <tr><td style="font-family:var(--font-mono);color:#38bdf8;">&lt;div&gt;</td><td>Block</td><td>Container</td></tr>
+                <tr><td style="font-family:var(--font-mono);color:#38bdf8;">&lt;span&gt;</td><td>Inline</td><td>Text wrapper</td></tr>
+                <tr><td style="font-family:var(--font-mono);color:#38bdf8;">&lt;a&gt;</td><td>Inline</td><td>Hyperlink</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      // 13. form
+      {
+        tag: '<form>',
+        name: 'Form',
+        category: 'Forms',
+        purpose: 'Groups inputs and a submit button together to collect user data.',
+        usage: 'Place your <input> fields and <button> inside <form>.',
+        code: `<form>
+  <input type="text">
+  <button>Submit</button>
+</form>`,
+        preview: `
+          <form id="demo-form" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+              <input id="demo-form-name" class="demo-input" type="text" placeholder="Your name" required />
+              <input id="demo-form-email" class="demo-input" type="email" placeholder="you@email.com" required />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+              <button type="submit" class="demo-btn" style="background:#10b981;color:#052e16;">Submit</button>
+              <span id="demo-form-out" style="font-size:0.8rem;color:#34d399;display:none;"></span>
+            </div>
+          </form>
+        `
+      },
+      // 14. div
+      {
+        tag: '<div>',
+        name: 'Block Container',
+        category: 'Structure',
+        purpose: 'A generic block-level container used to group elements for layout and styling.',
+        usage: 'Starts on a new line and holds other tags like headings, paragraphs, or cards.',
+        code: `<div>
+  <div>Box 1</div>
+  <div>Box 2</div>
+</div>`,
+        preview: `
+          <div style="padding:10px;border-radius:8px;border:1px dashed rgba(129,140,248,0.6);background:rgba(129,140,248,0.06);">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:#a5b4fc;margin-bottom:8px;">&lt;div&gt;</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="padding:10px;border-radius:6px;background:rgba(129,140,248,0.16);border:1px solid rgba(129,140,248,0.3);text-align:center;font-size:0.8rem;color:#e0e7ff;">Box 1</div>
+              <div style="padding:10px;border-radius:6px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.3);text-align:center;font-size:0.8rem;color:#e0f2fe;">Box 2</div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    const grid = document.getElementById('cards-grid');
+
+    function renderCards() {
+      grid.innerHTML = TAGS.map((item) => {
+        const searchStr = `${item.tag} ${item.name} ${item.category} ${item.purpose} ${item.usage}`.toLowerCase();
+        return `
+          <article class="tag-card ${item.fullWidth ? 'full-width' : ''}" data-cat="${escapeHtml(item.category)}" data-search="${escapeHtml(searchStr)}">
+            <div class="card-header">
+              <div class="tag-title-wrap">
+                <span class="tag-chip">${escapeHtml(item.tag)}</span>
+                <h2 class="tag-name">${escapeHtml(item.name)}</h2>
+              </div>
+              <span class="cat-badge ${CAT_CLASS[item.category]}">${escapeHtml(item.category)}</span>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta">
+                <p><strong>Purpose:</strong> ${escapeHtml(item.purpose)}</p>
+                <p><strong>Usage:</strong> ${escapeHtml(item.usage)}</p>
+              </div>
+
+              <div class="preview-box">
+                <span class="section-label">Live Preview</span>
+                ${item.preview}
+              </div>
+
+              <div class="code-box">
+                <div class="code-toolbar">
+                  <span>HTML Syntax</span>
+                  <button type="button" class="copy-btn" data-code="${encodeURIComponent(item.code)}">Copy</button>
+                </div>
+                <pre><code>${highlightHtml(item.code)}</code></pre>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    renderCards();
+
+    // Interactive Preview Controls
+    const rangeInput = document.getElementById('i-range');
+    const rangeOut = document.getElementById('range-out');
+    if (rangeInput && rangeOut) {
+      rangeInput.addEventListener('input', () => {
+        rangeOut.textContent = `${rangeInput.value}%`;
+      });
+    }
+
+    const colorInput = document.getElementById('i-color');
+    const colorOut = document.getElementById('color-out');
+    if (colorInput && colorOut) {
+      colorInput.addEventListener('input', () => {
+        colorOut.textContent = colorInput.value;
+      });
+    }
+
+    let clicks = 0;
+    const counterBtn = document.getElementById('demo-counter-btn');
+    const counterReset = document.getElementById('demo-counter-reset');
+    const counterOut = document.getElementById('demo-counter-out');
+    if (counterBtn) {
+      counterBtn.addEventListener('click', () => {
+        clicks++;
+        counterOut.textContent = `Clicks: ${clicks}`;
+      });
+    }
+    if (counterReset) {
+      counterReset.addEventListener('click', () => {
+        clicks = 0;
+        counterOut.textContent = 'Clicks: 0';
+      });
+    }
+
+    // Mock video play/pause simulation
+    const playBtn = document.getElementById('mock-video-play');
+    const videoScreen = document.getElementById('mock-video-screen');
+    const videoStatus = document.getElementById('mock-video-status');
+    const videoTime = document.getElementById('mock-video-time');
+    const progressBar = document.getElementById('mock-progress-bar');
+    let playing = false;
+    let sec = 0;
+    let videoTimer = null;
+
+    function toggleVideo() {
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸' : '▶';
+      videoStatus.textContent = playing ? 'intro.mp4 • Playing' : 'intro.mp4 • Paused';
+      if (playing) {
+        videoTimer = setInterval(() => {
+          sec = (sec + 1) % 11;
+          progressBar.style.width = `${sec * 10}%`;
+          videoTime.textContent = `0:${String(sec).padStart(2, '0')} / 0:10`;
+        }, 500);
+      } else {
+        clearInterval(videoTimer);
+      }
+    }
+    if (videoScreen) {
+      videoScreen.addEventListener('click', (e) => {
+        if (e.target === playBtn || videoScreen.contains(e.target)) {
+          toggleVideo();
+        }
+      });
+    }
+
+    // Form submit demo
+    const demoForm = document.getElementById('demo-form');
+    const demoFormOut = document.getElementById('demo-form-out');
+    if (demoForm) {
+      demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('demo-form-name').value.trim();
+        const email = document.getElementById('demo-form-email').value.trim();
+        demoFormOut.textContent = `✓ Submitted (${name}, ${email})`;
+        demoFormOut.style.display = 'inline';
+      });
+    }
+
+    // Copy to clipboard (with fallback)
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const code = decodeURIComponent(btn.getAttribute('data-code'));
+      copyText(code);
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 1400);
+    });
+
+    // Search & Category Filtering
+    let currentCat = 'All';
+    const searchInput = document.getElementById('search-input');
+    const pillBtns = Array.from(document.querySelectorAll('.pill-btn'));
+    const allCards = Array.from(document.querySelectorAll('.tag-card'));
+    const emptyState = document.getElementById('empty-state');
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+
+      allCards.forEach((card) => {
+        const matchCat = currentCat === 'All' || card.dataset.cat === currentCat;
+        const matchSearch = !q || card.dataset.search.includes(q);
+        const visible = matchCat && matchSearch;
+        card.classList.toggle('hidden', !visible);
+        if (visible) shown++;
+      });
+
+      emptyState.classList.toggle('visible', shown === 0);
+    }
+
+    pillBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.dataset.cat;
+        pillBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      searchInput.value = '';
+      currentCat = 'All';
+      pillBtns.forEach((b) => b.classList.toggle('active', b.dataset.cat === 'All'));
+      applyFilters();
+    });
+  </script>
+</body>
+</html>
