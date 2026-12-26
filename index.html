@@ -607,6 +607,98 @@
       font-weight: 600;
     }
 
+    /* Spanning & Sizing Sub-Grid inside <table> card */
+    .table-demos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .table-demo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .table-demo-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .table-demo-title span {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .span-highlight {
+      background: rgba(56, 189, 248, 0.14) !important;
+      color: var(--accent-cyan) !important;
+      font-weight: 700 !important;
+      text-align: center;
+    }
+
+    .rowspan-highlight {
+      background: rgba(129, 140, 248, 0.16) !important;
+      color: #c7d2fe !important;
+      font-weight: 700 !important;
+      vertical-align: middle;
+    }
+
+    .size-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .size-toggle-group {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      appearance: none;
+      border: 1px solid #334155;
+      background: var(--bg-code);
+      color: var(--text-secondary);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .size-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .size-btn.active {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--accent-emerald);
+    }
+
     /* Mock Video Player */
     .mock-video {
       border-radius: 10px;
@@ -768,12 +860,11 @@
 
   <footer>
     <div class="container">
-      Self-contained HTML5, CSS3 &amp; Vanilla JS reference — zero external dependencies.
+      100% self-contained HTML5, CSS3 &amp; Vanilla JS — zero external dependencies.
     </div>
   </footer>
 
   <script>
-    // Offline inline SVG landscape image for <img> preview
     const OFFLINE_SVG_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="520" height="190" viewBox="0 0 520 190">
         <defs>
@@ -784,16 +875,15 @@
           </linearGradient>
         </defs>
         <rect width="520" height="190" rx="10" fill="url(#bg)"/>
-        <circle cx="420" cy="50" r="24" fill="#38bdf8" opacity="0.28"/>
-        <path d="M0 155 L140 90 L260 140 L370 75 L520 160 L520 190 L0 190 Z" fill="#818cf8" opacity="0.3"/>
+        <circle cx="420" cy="50" r="24" fill="#38bdf8" opacity="0.25"/>
+        <path d="M0 155 L140 90 L260 140 L370 75 L520 160 L520 190 L0 190 Z" fill="#818cf8" opacity="0.28"/>
         <path d="M0 168 L160 120 L300 160 L430 110 L520 172 L520 190 L0 190 Z" fill="#38bdf8" opacity="0.25"/>
-        <text x="260" y="92" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-weight="700" font-size="20">Offline SVG Landscape</text>
+        <text x="260" y="92" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-weight="700" font-size="20">Offline SVG Image</text>
         <text x="260" y="118" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">&lt;img src="data:image/svg+xml..." alt="..."&gt;</text>
       </svg>
     `);
 
-    // Safe inline HTML document for <iframe> srcdoc preview
-    const IFRAME_SRCDOC = `<!DOCTYPE html><html><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0f19;color:#f8fafc;font-family:system-ui,sans-serif}.card{padding:12px 18px;border:1px solid #334155;border-radius:10px;background:#111827;text-align:center}strong{color:#38bdf8;font-size:13px;display:block;margin-bottom:3px}span{font-size:11px;color:#cbd5e1}</style></head><body><div class="card"><strong>Mini Embedded Page</strong><span>Loaded safely via srcdoc</span></div></body></html>`;
+    const IFRAME_SRCDOC = `<!DOCTYPE html><html><head><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0f19;color:#f8fafc;font-family:system-ui,sans-serif}.card{padding:12px 18px;border:1px solid #334155;border-radius:10px;background:#111827;text-align:center}strong{color:#38bdf8;font-size:13px;display:block;margin-bottom:3px}span{font-size:11px;color:#cbd5e1}</style></head><body><div class="card"><strong>Mini Embedded Page</strong><span>Loaded cleanly via srcdoc</span></div></body></html>`;
 
     const CAT_CLASS = {
       'Text': 'cat-text',
@@ -803,7 +893,7 @@
     };
 
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
@@ -828,8 +918,8 @@
         category: 'Text',
         purpose: 'Defines six levels of section headings from most important (<h1>) to least important (<h6>).',
         usage: 'Use one <h1> for the main page title, then nest <h2>–<h6> in logical order.',
-        whereUsed: 'Blog hero banners, news headlines, documentation titles, and Wikipedia article sections.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="14" y="10" width="332" height="18" rx="4" fill="#172033"/><rect x="24" y="16" width="56" height="6" rx="3" fill="#38bdf8"/><rect x="14" y="38" width="210" height="15" rx="3" fill="#f8fafc"/><text x="232" y="49" fill="#38bdf8" font-family="monospace" font-size="10">&lt;h1&gt; Headline</text><rect x="14" y="61" width="148" height="10" rx="3" fill="#cbd5e1"/><text x="170" y="70" fill="#818cf8" font-family="monospace" font-size="9">&lt;h2&gt; Section</text><rect x="14" y="79" width="104" height="8" rx="2" fill="#64748b"/><text x="126" y="86" fill="#94a3b8" font-family="monospace" font-size="9">&lt;h3&gt; Subtopic</text></svg>`,
+        whereUsed: 'Article titles, blog section headers, documentation chapters, and card titles.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="324" height="80" rx="8" fill="#111827" stroke="#1f2937"/><text x="32" y="34" fill="#f8fafc" font-family="system-ui" font-size="16" font-weight="800">&lt;h1&gt; Web Dev Guide</text><text x="32" y="54" fill="#38bdf8" font-family="system-ui" font-size="12" font-weight="700">&lt;h2&gt; Chapter 1: HTML Basics</text><text x="32" y="72" fill="#cbd5e1" font-family="system-ui" font-size="10" font-weight="600">&lt;h3&gt; 1.1 Document Structure</text><rect x="32" y="80" width="180" height="4" rx="2" fill="#334155"/></svg>`,
         code: `<h1>Main Page Title</h1>
 <h2>Section Heading</h2>
 <h3>Subsection</h3>
@@ -853,9 +943,9 @@
         name: 'Paragraph',
         category: 'Text',
         purpose: 'Groups readable sentences into a distinct block of body text with default vertical spacing.',
-        usage: 'Use <p> for normal body text instead of stacking multiple <br> tags.',
-        whereUsed: 'News articles, product descriptions, college notices, and blog post body copy.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="16" y="12" width="140" height="12" rx="3" fill="#f8fafc"/><rect x="12" y="30" width="336" height="36" rx="4" fill="none" stroke="#38bdf8" stroke-dasharray="4 2"/><rect x="18" y="36" width="314" height="6" rx="2" fill="#cbd5e1"/><rect x="18" y="47" width="286" height="6" rx="2" fill="#94a3b8"/><rect x="18" y="57" width="210" height="5" rx="2" fill="#94a3b8"/><rect x="18" y="76" width="300" height="6" rx="2" fill="#64748b"/><rect x="18" y="87" width="248" height="6" rx="2" fill="#64748b"/><text x="292" y="22" fill="#38bdf8" font-family="monospace" font-size="10">&lt;p&gt; block</text></svg>`,
+        usage: 'Use <p> for normal body copy instead of stacking multiple <br> tags.',
+        whereUsed: 'News articles, product descriptions, FAQ answers, and blog post body text.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="324" height="80" rx="8" fill="#111827" stroke="#1f2937"/><text x="32" y="30" fill="#38bdf8" font-family="monospace" font-size="9">&lt;p&gt; Paragraph 1</text><rect x="32" y="36" width="286" height="5" rx="2" fill="#cbd5e1"/><rect x="32" y="45" width="250" height="5" rx="2" fill="#94a3b8"/><text x="32" y="64" fill="#38bdf8" font-family="monospace" font-size="9">&lt;p&gt; Paragraph 2</text><rect x="32" y="70" width="276" height="5" rx="2" fill="#cbd5e1"/><rect x="32" y="79" width="210" height="5" rx="2" fill="#94a3b8"/></svg>`,
         code: `<p>HTML structures content on the web.</p>
 <p>Each paragraph starts on a new line.</p>`,
         preview: `
@@ -870,10 +960,10 @@
         tag: '<br>',
         name: 'Line Break',
         category: 'Text',
-        purpose: 'Inserts a single forced line break inside inline text without starting a new paragraph.',
-        usage: 'Use <br> for addresses, poems, or short lines where extra paragraph gap is unwanted.',
-        whereUsed: 'Contact footers, postal addresses, song lyrics, and signature blocks.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="16" y="12" width="328" height="80" rx="6" fill="#111827" stroke="#1f2937"/><text x="28" y="32" fill="#94a3b8" font-family="system-ui" font-size="9" font-weight="700">FOOTER ADDRESS</text><text x="28" y="50" fill="#f8fafc" font-family="monospace" font-size="11">42 Marina Road</text><text x="150" y="50" fill="#38bdf8" font-family="monospace" font-size="10">&lt;br&gt; ↵</text><text x="28" y="66" fill="#cbd5e1" font-family="monospace" font-size="11">Chennai, TN</text><text x="150" y="66" fill="#38bdf8" font-family="monospace" font-size="10">&lt;br&gt; ↵</text><text x="28" y="82" fill="#cbd5e1" font-family="monospace" font-size="11">India 600001</text></svg>`,
+        purpose: 'Inserts a single forced line break inside a block of text without adding paragraph spacing.',
+        usage: 'Use <br> for addresses, poems, or short lines inside the same paragraph.',
+        whereUsed: 'Footer contact addresses, shipping labels, and formatted signatures.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="324" height="80" rx="8" fill="#111827" stroke="#1f2937"/><text x="32" y="34" fill="#f8fafc" font-family="system-ui" font-size="11">42 Marina Beach Road</text><text x="190" y="34" fill="#38bdf8" font-family="monospace" font-size="10">&lt;br&gt;</text><text x="32" y="54" fill="#f8fafc" font-family="system-ui" font-size="11">Chennai, Tamil Nadu</text><text x="190" y="54" fill="#38bdf8" font-family="monospace" font-size="10">&lt;br&gt;</text><text x="32" y="74" fill="#cbd5e1" font-family="system-ui" font-size="11">India</text></svg>`,
         code: `<p>
   42 Marina Beach Road<br>
   Chennai, Tamil Nadu<br>
@@ -892,10 +982,10 @@
         tag: '<hr>',
         name: 'Horizontal Rule',
         category: 'Text',
-        purpose: 'Draws a horizontal thematic divider line to separate distinct sections or topics.',
-        usage: 'Use <hr> whenever a clean visual break is needed between related content blocks.',
-        whereUsed: 'Checkout summaries (subtotal vs. total), settings pages, and login forms.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="324" height="80" rx="6" fill="#111827" stroke="#1f2937"/><text x="32" y="34" fill="#cbd5e1" font-family="system-ui" font-size="11">Subtotal: ₹1,200</text><text x="32" y="49" fill="#94a3b8" font-family="system-ui" font-size="10">Delivery: Free</text><line x1="30" y1="60" x2="330" y2="60" stroke="#38bdf8" stroke-width="2"/><text x="282" y="55" fill="#38bdf8" font-family="monospace" font-size="10">&lt;hr&gt;</text><text x="32" y="79" fill="#34d399" font-family="system-ui" font-size="12" font-weight="700">Total: ₹1,200</text></svg>`,
+        purpose: 'Draws a horizontal divider line to visually separate two topics or sections.',
+        usage: 'Use <hr> for a clean thematic break between blocks of content.',
+        whereUsed: 'Between article sections, inside login dialogs ("OR"), and above page footers.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="324" height="80" rx="8" fill="#111827" stroke="#1f2937"/><text x="32" y="36" fill="#f8fafc" font-family="system-ui" font-size="11" font-weight="600">Section One: Setup</text><line x1="32" y1="52" x2="290" y2="52" stroke="#38bdf8" stroke-width="2"/><text x="298" y="55" fill="#38bdf8" font-family="monospace" font-size="9">&lt;hr&gt;</text><text x="32" y="74" fill="#cbd5e1" font-family="system-ui" font-size="11" font-weight="600">Section Two: Launch</text></svg>`,
         code: `<p>Section One: Setup</p>
 <hr>
 <p>Section Two: Launch</p>`,
@@ -912,10 +1002,10 @@
         tag: '<span>',
         name: 'Inline Container',
         category: 'Text',
-        purpose: 'A generic inline wrapper used to style or target a small piece of text without breaking the line.',
+        purpose: 'A generic inline wrapper that lets you style a small piece of text without starting a new line.',
         usage: 'Use <span> to highlight keywords, prices, or status badges inside a sentence.',
-        whereUsed: 'E-commerce discount badges ("40% OFF"), colored status tags, and highlighted prices.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="16" width="324" height="72" rx="8" fill="#111827" stroke="#1f2937"/><text x="34" y="46" fill="#cbd5e1" font-family="system-ui" font-size="13">Price: </text><text x="76" y="46" fill="#f8fafc" font-family="system-ui" font-size="15" font-weight="700">₹999</text><rect x="122" y="31" width="66" height="20" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399"/><text x="155" y="45" text-anchor="middle" fill="#34d399" font-family="system-ui" font-size="10" font-weight="700">40% OFF</text><text x="34" y="72" fill="#38bdf8" font-family="monospace" font-size="10">↑ Inline &lt;span&gt; badge (stays on same line)</text></svg>`,
+        whereUsed: 'Discount tags, "NEW" badges, colored usernames, and inline status labels.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="18" width="324" height="68" rx="8" fill="#111827" stroke="#1f2937"/><text x="34" y="48" fill="#cbd5e1" font-family="system-ui" font-size="12">Plan:</text><rect x="70" y="34" width="42" height="20" rx="10" fill="#34d399" fill-opacity="0.18" stroke="#34d399"/><text x="91" y="48" text-anchor="middle" fill="#34d399" font-family="system-ui" font-size="10" font-weight="700">Pro</text><text x="122" y="48" fill="#cbd5e1" font-family="system-ui" font-size="12">— Save</text><text x="168" y="48" fill="#38bdf8" font-family="system-ui" font-size="12" font-weight="700">40%</text><text x="200" y="48" fill="#cbd5e1" font-family="system-ui" font-size="12">today.</text><text x="34" y="72" fill="#94a3b8" font-family="monospace" font-size="9">Styled inline with &lt;span&gt;</text></svg>`,
         code: `<p>
   Plan: <span>Pro</span> — Save 40% today.
 </p>`,
@@ -926,16 +1016,107 @@
           </p>
         `
       },
-      // 6. input (FULL WIDTH CARD)
+      // 6. a
+      {
+        tag: '<a>',
+        name: 'Anchor / Hyperlink',
+        category: 'Text',
+        purpose: 'Creates a clickable hyperlink that navigates to another webpage, file, or page section.',
+        usage: 'Place the destination URL inside the href attribute.',
+        whereUsed: 'Navigation bars (Home, About, Contact), search results, and "Read More" links.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="14" y="14" width="332" height="34" rx="6" fill="#111827" stroke="#1f2937"/><text x="28" y="35" fill="#f8fafc" font-family="system-ui" font-size="11" font-weight="700">WebDocs</text><text x="150" y="35" fill="#38bdf8" font-family="system-ui" font-size="11" text-decoration="underline">Home</text><text x="200" y="35" fill="#38bdf8" font-family="system-ui" font-size="11" text-decoration="underline">Courses</text><text x="266" y="35" fill="#38bdf8" font-family="system-ui" font-size="11" text-decoration="underline">Contact</text><text x="24" y="76" fill="#94a3b8" font-family="monospace" font-size="10">Navbar links built with &lt;a href="..."&gt;</text></svg>`,
+        code: `<a href="https://example.com">Visit site</a>`,
+        preview: `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+            <a href="#top" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:0.84rem;font-weight:600;">
+              Jump to Top ↑
+            </a>
+            <a href="https://example.com" style="color:#cbd5e1;font-size:0.84rem;text-underline-offset:4px;">
+              Visit site
+            </a>
+          </div>
+        `
+      },
+      // 7. img
+      {
+        tag: '<img>',
+        name: 'Image',
+        category: 'Media',
+        purpose: 'Embeds a raster or vector image directly into the webpage.',
+        usage: 'Always provide src for the image path and alt for accessibility and fallback text. Wrap with <figure> and <figcaption> for captioned images.',
+        whereUsed: 'Product photos, profile avatars, campus banners, and video thumbnails.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="108" height="80" rx="8" fill="#1e1b4b" stroke="#38bdf8"/><circle cx="46" cy="36" r="10" fill="#38bdf8" opacity="0.5"/><path d="M18 78 L54 48 L82 70 L104 54 L126 80 L126 92 L18 92 Z" fill="#818cf8" opacity="0.65"/><text x="142" y="36" fill="#f8fafc" font-family="system-ui" font-size="13" font-weight="700">Product Card Photo</text><text x="142" y="54" fill="#94a3b8" font-family="monospace" font-size="10">src="campus.jpg"</text><text x="142" y="70" fill="#34d399" font-family="monospace" font-size="10">alt="Main building"</text></svg>`,
+        companionTags: [
+          ['<figure>', 'Wraps self-contained media such as images or diagrams'],
+          ['<figcaption>', 'Defines a caption for a <figure> element']
+        ],
+        code: `<figure>
+  <img src="image.jpg" alt="Main campus building">
+  <figcaption>Fig. 1 — Main Campus View</figcaption>
+</figure>`,
+        preview: `
+          <figure style="margin:0;display:flex;flex-direction:column;gap:6px;">
+            <img src="${OFFLINE_SVG_IMG}" alt="Offline SVG landscape illustration" style="width:100%;height:140px;object-fit:cover;border-radius:8px;display:block;border:1px solid #334155;" />
+            <figcaption style="font-size:0.78rem;color:#94a3b8;text-align:center;">Fig. 1 — Captioned with <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;figcaption&gt;</code> inside <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;figure&gt;</code></figcaption>
+          </figure>
+        `
+      },
+      // 8. video
+      {
+        tag: '<video>',
+        name: 'Video Player',
+        category: 'Media',
+        purpose: 'Embeds a native video player directly into the webpage without plugins.',
+        usage: 'Include controls for playback UI, <source> for multiple formats, and <track> for captions or subtitles.',
+        whereUsed: 'Online course lectures, product walkthrough demos, and social media video feeds.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="10" width="324" height="62" rx="6" fill="#172033" stroke="#334155"/><circle cx="180" cy="41" r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><polygon points="175,33 175,49 189,41" fill="#f8fafc"/><rect x="18" y="76" width="324" height="18" rx="4" fill="#111827"/><rect x="30" y="83" width="210" height="4" rx="2" fill="#334155"/><rect x="30" y="83" width="105" height="4" rx="2" fill="#38bdf8"/><text x="256" y="89" fill="#94a3b8" font-family="monospace" font-size="9">controls</text></svg>`,
+        companionTags: [
+          ['<source>', 'Specifies multiple media sources (MP4, WebM) for browser fallback'],
+          ['<track>', 'Defines text tracks (captions, subtitles) for media elements']
+        ],
+        code: `<video controls>
+  <source src="video.mp4" type="video/mp4">
+  <source src="video.webm" type="video/webm">
+  <track src="captions.vtt" kind="captions" srclang="en" label="English">
+</video>`,
+        preview: `
+          <div class="mock-video">
+            <div class="mock-video-screen" id="mock-video-screen">
+              <button type="button" class="mock-video-play" id="mock-video-play" aria-label="Play or pause demo video">▶</button>
+              <span id="mock-video-status" style="margin-top:8px;font-family:var(--font-mono);font-size:0.72rem;color:#cbd5e1;">video.mp4 • Ready</span>
+            </div>
+            <div class="mock-video-controls">
+              <span id="mock-video-time">0:00 / 0:10</span>
+              <div class="mock-progress"><div class="mock-progress-bar" id="mock-progress-bar"></div></div>
+              <span>HD • CC</span>
+            </div>
+          </div>
+        `
+      },
+      // 9. iframe
+      {
+        tag: '<iframe>',
+        name: 'Inline Frame',
+        category: 'Media',
+        purpose: 'Embeds a separate HTML document inside the current webpage.',
+        usage: 'Use src for external pages or srcdoc for inline HTML snippets.',
+        whereUsed: 'Embedded maps on Contact pages, video embeds, and live code previews.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="14" y="10" width="332" height="84" rx="8" fill="#111827" stroke="#334155"/><text x="26" y="27" fill="#94a3b8" font-family="system-ui" font-size="10">Contact Page (Parent)</text><rect x="26" y="36" width="308" height="48" rx="6" fill="#083344" stroke="#38bdf8" stroke-dasharray="4 2"/><circle cx="180" cy="54" r="7" fill="#34d399"/><text x="180" y="75" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="10">Embedded Map / Page (&lt;iframe&gt;)</text></svg>`,
+        code: `<iframe src="page.html"></iframe>`,
+        preview: `
+          <iframe srcdoc="${escapeHtml(IFRAME_SRCDOC)}" style="width:100%;height:110px;border:1px solid #334155;border-radius:8px;background:#0b0f19;"></iframe>
+        `
+      },
+      // 10. input (FULL WIDTH CARD)
       {
         tag: '<input>',
         name: 'User Input (All 11 Common Types)',
         category: 'Forms',
         fullWidth: true,
-        purpose: 'The core form control whose type attribute adapts it for text, passwords, dates, colors, sliders, files, and choices.',
-        usage: 'Match the type attribute to the exact kind of data the user should enter.',
-        whereUsed: 'Signup forms, search bars, checkout pages, date pickers on booking sites, and file uploads.',
-        exampleSvg: `<svg viewBox="0 0 540 84" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="84" fill="#0b1220"/><rect x="14" y="12" width="160" height="26" rx="5" fill="#111827" stroke="#38bdf8"/><text x="24" y="29" fill="#94a3b8" font-family="system-ui" font-size="10">Search products...</text><rect x="188" y="12" width="160" height="26" rx="5" fill="#111827" stroke="#334155"/><text x="198" y="29" fill="#cbd5e1" font-family="monospace" font-size="10">•••••••• password</text><rect x="362" y="12" width="164" height="26" rx="5" fill="#111827" stroke="#334155"/><text x="372" y="29" fill="#34d399" font-family="monospace" font-size="10">2026-12-22 date</text><rect x="14" y="48" width="15" height="15" rx="3" fill="#34d399"/><text x="36" y="60" fill="#cbd5e1" font-family="system-ui" font-size="10">Remember me (checkbox)</text><line x1="200" y1="56" x2="360" y2="56" stroke="#334155" stroke-width="4" stroke-linecap="round"/><line x1="200" y1="56" x2="298" y2="56" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="298" cy="56" r="6" fill="#f8fafc"/><text x="380" y="60" fill="#38bdf8" font-family="monospace" font-size="10">range slider</text></svg>`,
+        purpose: 'The core form control. Changing the type attribute adapts it for text, passwords, dates, colors, sliders, files, and choices.',
+        usage: 'Change type to match the exact kind of data you want the user to enter.',
+        whereUsed: 'Signup forms, search bars, checkout filters, profile uploaders, and settings panels.',
+        exampleSvg: `<svg viewBox="0 0 540 82" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="82" fill="#0b1220"/><rect x="16" y="14" width="160" height="24" rx="5" fill="#111827" stroke="#334155"/><text x="26" y="30" fill="#94a3b8" font-family="monospace" font-size="9">type="text"</text><rect x="190" y="14" width="160" height="24" rx="5" fill="#111827" stroke="#334155"/><text x="200" y="30" fill="#94a3b8" font-family="monospace" font-size="9">type="password"</text><rect x="364" y="14" width="160" height="24" rx="5" fill="#111827" stroke="#34d399"/><text x="374" y="30" fill="#34d399" font-family="monospace" font-size="9">type="email"</text><rect x="16" y="48" width="160" height="22" rx="5" fill="#111827" stroke="#334155"/><text x="26" y="63" fill="#38bdf8" font-family="monospace" font-size="9">type="range" — 65%</text><rect x="190" y="48" width="160" height="22" rx="5" fill="#111827" stroke="#334155"/><text x="200" y="63" fill="#cbd5e1" font-family="monospace" font-size="9">type="date"</text><rect x="364" y="48" width="160" height="22" rx="5" fill="#34d399"/><text x="444" y="63" text-anchor="middle" fill="#052e16" font-family="system-ui" font-size="10" font-weight="700">Submit</text></svg>`,
         code: `<input type="text" placeholder="Enter name">
 <input type="password" placeholder="Password">
 <input type="email" placeholder="you@example.com">
@@ -1002,7 +1183,25 @@
           </div>
         `
       },
-      // 7. select
+      // 11. button
+      {
+        tag: '<button>',
+        name: 'Clickable Button',
+        category: 'Forms',
+        purpose: 'Triggers an interactive action such as submitting a form, toggling a menu, or running JavaScript.',
+        usage: 'Keep button labels short, clear, and action-oriented.',
+        whereUsed: '"Add to Cart" buttons on shopping sites, "Submit" buttons, and modal confirm/cancel controls.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="324" height="80" rx="8" fill="#111827" stroke="#1f2937"/><text x="34" y="36" fill="#f8fafc" font-family="system-ui" font-size="13" font-weight="700">Wireless Headphones</text><text x="34" y="53" fill="#34d399" font-family="system-ui" font-size="11">₹1,999</text><rect x="34" y="62" width="110" height="22" rx="6" fill="#818cf8"/><text x="89" y="77" text-anchor="middle" fill="#fff" font-family="system-ui" font-size="10" font-weight="700">Add to Cart</text><rect x="154" y="62" width="76" height="22" rx="6" fill="#1e293b" stroke="#334155"/><text x="192" y="77" text-anchor="middle" fill="#cbd5e1" font-family="system-ui" font-size="10">Wishlist</text><text x="242" y="77" fill="#38bdf8" font-family="monospace" font-size="9">← &lt;button&gt;</text></svg>`,
+        code: `<button type="button">Click Me</button>`,
+        preview: `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <button type="button" class="demo-btn" id="demo-counter-btn">Click Me</button>
+            <button type="button" class="demo-btn demo-btn-secondary" id="demo-counter-reset">Reset</button>
+            <span id="demo-counter-out" style="font-family:var(--font-mono);font-size:0.8rem;color:#38bdf8;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);padding:4px 10px;border-radius:6px;">Clicks: 0</span>
+          </div>
+        `
+      },
+      // 12. select
       {
         tag: '<select>',
         name: 'Dropdown Select',
@@ -1012,7 +1211,6 @@
         whereUsed: 'Course selectors on college portals, country/state pickers, and e-commerce sort filters.',
         exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="44" y="10" width="272" height="26" rx="5" fill="#111827" stroke="#34d399"/><text x="58" y="27" fill="#f8fafc" font-family="system-ui" font-size="11">Choose Course...</text><text x="296" y="27" fill="#34d399" font-family="system-ui" font-size="11">▾</text><rect x="44" y="38" width="272" height="56" rx="5" fill="#172033" stroke="#334155"/><rect x="46" y="40" width="268" height="18" fill="#38bdf8" fill-opacity="0.18"/><text x="58" y="53" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="600">B.Sc Computer Science</text><text x="58" y="70" fill="#cbd5e1" font-family="system-ui" font-size="10">BCA</text><text x="58" y="86" fill="#cbd5e1" font-family="system-ui" font-size="10">B.Com</text></svg>`,
         companionTags: [
-          ['<select>', 'Defines a drop-down list'],
           ['<optgroup>', 'Groups related options in a drop-down list'],
           ['<option>', 'Defines an option inside a drop-down list'],
           ['<datalist>', 'Provides pre-defined autocomplete options for an <input>']
@@ -1064,118 +1262,294 @@
           </div>
         `
       },
-      // 8. button
+      // 13. form
       {
-        tag: '<button>',
-        name: 'Clickable Button',
+        tag: '<form>',
+        name: 'Form',
         category: 'Forms',
-        purpose: 'Triggers an interactive action such as submitting a form, toggling a menu, or running JavaScript.',
-        usage: 'Keep button labels short, clear, and action-oriented.',
-        whereUsed: '"Add to Cart" buttons on shopping sites, "Submit" buttons, and modal confirm/cancel controls.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="324" height="80" rx="8" fill="#111827" stroke="#1f2937"/><text x="34" y="36" fill="#f8fafc" font-family="system-ui" font-size="13" font-weight="700">Wireless Headphones</text><text x="34" y="53" fill="#34d399" font-family="system-ui" font-size="11">₹1,999</text><rect x="34" y="62" width="110" height="22" rx="6" fill="#818cf8"/><text x="89" y="77" text-anchor="middle" fill="#fff" font-family="system-ui" font-size="10" font-weight="700">Add to Cart</text><rect x="154" y="62" width="76" height="22" rx="6" fill="#1e293b" stroke="#334155"/><text x="192" y="77" text-anchor="middle" fill="#cbd5e1" font-family="system-ui" font-size="10">Wishlist</text><text x="242" y="77" fill="#38bdf8" font-family="monospace" font-size="9">← &lt;button&gt;</text></svg>`,
-        code: `<button type="button">Click Me</button>`,
-        preview: `
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-            <button type="button" class="demo-btn" id="demo-counter-btn">Click Me</button>
-            <button type="button" class="demo-btn demo-btn-secondary" id="demo-counter-reset">Reset</button>
-            <span id="demo-counter-out" style="font-family:var(--font-mono);font-size:0.8rem;color:#38bdf8;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);padding:4px 10px;border-radius:6px;">Clicks: 0</span>
-          </div>
-        `
-      },
-      // 9. img
-      {
-        tag: '<img>',
-        name: 'Image',
-        category: 'Media',
-        purpose: 'Embeds a raster or vector image directly into the webpage.',
-        usage: 'Always provide src for the image path and alt for accessibility and fallback text. Wrap with <figure> and <figcaption> for captioned images.',
-        whereUsed: 'Product photos on Amazon, profile avatars, campus banners, and video thumbnails.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="108" height="80" rx="8" fill="#1e1b4b" stroke="#38bdf8"/><circle cx="46" cy="36" r="10" fill="#38bdf8" opacity="0.5"/><path d="M18 78 L54 48 L82 70 L104 54 L126 80 L126 92 L18 92 Z" fill="#818cf8" opacity="0.65"/><text x="142" y="36" fill="#f8fafc" font-family="system-ui" font-size="13" font-weight="700">Product Card Photo</text><text x="142" y="54" fill="#94a3b8" font-family="monospace" font-size="10">src="campus.jpg"</text><text x="142" y="70" fill="#34d399" font-family="monospace" font-size="10">alt="Main building"</text></svg>`,
+        purpose: 'Wraps input controls and submit buttons together to collect and validate user data.',
+        usage: 'Group related controls with <fieldset>/<legend>, label every field with <label>, and use <textarea> for multi-line input.',
+        whereUsed: 'Login forms, college admission portals, contact forms, and newsletter signups.',
+        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="70" y="8" width="220" height="88" rx="8" fill="#111827" stroke="#34d399" stroke-dasharray="4 2"/><text x="86" y="25" fill="#34d399" font-family="monospace" font-size="9">&lt;form&gt; Login Box</text><rect x="86" y="32" width="188" height="18" rx="4" fill="#080c14" stroke="#334155"/><text x="94" y="44" fill="#94a3b8" font-family="system-ui" font-size="9">Email</text><rect x="86" y="54" width="188" height="18" rx="4" fill="#080c14" stroke="#334155"/><text x="94" y="66" fill="#94a3b8" font-family="system-ui" font-size="9">Password</text><rect x="86" y="76" width="76" height="15" rx="4" fill="#34d399"/><text x="124" y="87" text-anchor="middle" fill="#052e16" font-family="system-ui" font-size="9" font-weight="700">Sign In</text></svg>`,
         companionTags: [
-          ['<img>', 'Embeds an image into the document'],
-          ['<figure>', 'Wraps self-contained media such as images or diagrams'],
-          ['<figcaption>', 'Defines a caption for a <figure> element']
+          ['<label>', 'Defines an accessible text label for a form control'],
+          ['<fieldset>', 'Groups related controls inside a form'],
+          ['<legend>', 'Defines a caption/title for a <fieldset>'],
+          ['<textarea>', 'Defines a multi-line text input area']
         ],
-        code: `<figure>
-  <img src="image.jpg" alt="Main campus building">
-  <figcaption>Fig. 1 — Main Campus View</figcaption>
-</figure>`,
+        code: `<form>
+  <fieldset>
+    <legend>Student Details</legend>
+    <label for="name">Name:</label>
+    <input id="name" type="text" required>
+    <label for="email">Email:</label>
+    <input id="email" type="email" required>
+    <label for="bio">Message:</label>
+    <textarea id="bio" rows="2" placeholder="Write a note..."></textarea>
+    <button type="submit">Submit</button>
+  </fieldset>
+</form>`,
         preview: `
-          <figure style="margin:0;display:flex;flex-direction:column;gap:6px;">
-            <img src="${OFFLINE_SVG_IMG}" alt="Offline SVG landscape illustration" style="width:100%;height:140px;object-fit:cover;border-radius:8px;display:block;border:1px solid #334155;" />
-            <figcaption style="font-size:0.78rem;color:#94a3b8;text-align:center;">Fig. 1 — Captioned with <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;figcaption&gt;</code> inside <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;figure&gt;</code></figcaption>
-          </figure>
+          <form id="demo-form" style="display:flex;flex-direction:column;gap:8px;">
+            <fieldset style="border:1px solid #334155;border-radius:8px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:8px;">
+              <legend style="font-size:0.74rem;font-weight:700;color:#34d399;padding:0 6px;">Student Details</legend>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <label for="demo-form-name" style="font-size:0.74rem;color:#cbd5e1;">Name</label>
+                  <input id="demo-form-name" class="demo-input" type="text" placeholder="Your name" required />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <label for="demo-form-email" style="font-size:0.74rem;color:#cbd5e1;">Email</label>
+                  <input id="demo-form-email" class="demo-input" type="email" placeholder="you@email.com" required />
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <label for="demo-form-msg" style="font-size:0.74rem;color:#cbd5e1;">Message</label>
+                <textarea id="demo-form-msg" class="demo-input" rows="2" placeholder="Write a short message..."></textarea>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <button type="submit" class="demo-btn" style="background:#34d399;color:#052e16;">Submit</button>
+                <span id="demo-form-out" style="font-size:0.8rem;color:#34d399;display:none;"></span>
+              </div>
+            </fieldset>
+          </form>
         `
       },
-      // 10. video
+      // 14. table (FULL WIDTH CARD WITH ALL 10 TABLE TAGS + COLSPAN/ROWSPAN/SIZE)
       {
-        tag: '<video>',
-        name: 'Video Player',
-        category: 'Media',
-        purpose: 'Embeds a native video player directly into the webpage without plugins.',
-        usage: 'Include controls for playback UI, <source> for multiple formats, and <track> for captions or subtitles.',
-        whereUsed: 'Online course lectures, product walkthrough demos, and social media video feeds.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="10" width="324" height="62" rx="6" fill="#172033" stroke="#334155"/><circle cx="180" cy="41" r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><polygon points="175,33 175,49 189,41" fill="#f8fafc"/><rect x="18" y="76" width="324" height="18" rx="4" fill="#111827"/><rect x="30" y="83" width="210" height="4" rx="2" fill="#334155"/><rect x="30" y="83" width="105" height="4" rx="2" fill="#38bdf8"/><text x="256" y="89" fill="#94a3b8" font-family="monospace" font-size="9">controls</text></svg>`,
+        tag: '<table>',
+        name: 'Data Table',
+        category: 'Structure',
+        fullWidth: true,
+        purpose: 'Organizes structured data into rows, columns, and semantic sections using all 10 standard HTML table tags, plus cell spanning (colspan, rowspan) and CSS sizing (width, height).',
+        usage: 'Use tables for tabular data like marksheets, schedules, or financial summaries—never for whole-page layouts. Use CSS width/height to size tables cleanly.',
+        whereUsed: 'Student marksheets, class timetables, pricing comparison matrices, and bank statements.',
+        exampleSvg: `<svg viewBox="0 0 540 86" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="86" fill="#0b1220"/><rect x="14" y="8" width="512" height="16" rx="4" fill="#0f172a" stroke="#1e293b"/><text x="26" y="19" fill="#38bdf8" font-family="monospace" font-size="9">&lt;caption&gt; Student Marks Summary</text><rect x="14" y="26" width="512" height="18" fill="#1e293b"/><text x="26" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">&lt;thead&gt; Course</text><text x="240" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">Credits</text><text x="390" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">Marks</text><rect x="14" y="44" width="512" height="18" fill="#111827" stroke="#1f2937"/><text x="26" y="56" fill="#cbd5e1" font-family="system-ui" font-size="10">&lt;tbody&gt; HTML5</text><text x="240" y="56" fill="#cbd5e1" font-family="system-ui" font-size="10">4</text><text x="390" y="56" fill="#34d399" font-family="system-ui" font-size="10">92</text><rect x="14" y="62" width="512" height="18" fill="#0f172a" stroke="#334155"/><text x="26" y="74" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="700">&lt;tfoot&gt; Total</text><text x="240" y="74" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">4</text><text x="390" y="74" fill="#34d399" font-family="system-ui" font-size="10" font-weight="700">92</text></svg>`,
+        companionLabel: 'All 10 HTML Table Tags',
         companionTags: [
-          ['<video>', 'Embeds a video player in the page'],
-          ['<source>', 'Specifies multiple media sources (MP4, WebM) for browser fallback'],
-          ['<track>', 'Defines text tracks (captions, subtitles) for media elements']
+          ['<table>', 'Defines a table'],
+          ['<th>', 'Defines a header cell in a table'],
+          ['<tr>', 'Defines a row in a table'],
+          ['<td>', 'Defines a cell in a table'],
+          ['<caption>', 'Defines a table caption'],
+          ['<colgroup>', 'Specifies a group of one or more columns in a table for formatting'],
+          ['<col>', 'Specifies column properties for each column within a <colgroup> element'],
+          ['<thead>', 'Groups the header content in a table'],
+          ['<tbody>', 'Groups the body content in a table'],
+          ['<tfoot>', 'Groups the footer content in a table']
         ],
-        code: `<video controls>
-  <source src="video.mp4" type="video/mp4">
-  <source src="video.webm" type="video/webm">
-  <track src="captions.vtt" kind="captions" srclang="en" label="English">
-</video>`,
+        extraCompanionLabel: 'Table Spanning & Sizing Attributes',
+        extraCompanionTags: [
+          ['colspan="n"', 'Merges a cell horizontally across n columns (used for section banners, grouped headers like "Exam Scores", or total rows).'],
+          ['rowspan="n"', 'Merges a cell vertically across n rows (used for grouping repeated labels like "Department", "Day", or "Morning Shift" in timetables).'],
+          ['style="width: ...; height: ..."', 'Table Size — Controls overall table width (e.g., width: 100%), specific column width (on <th>, <td>, or <col>), and minimum row height (on <tr>, <th>, or <td>). Modern HTML uses CSS style="width:...; height:..." instead of deprecated HTML width/height attributes.']
+        ],
+        code: `<!-- 1. Basic Semantic Table with Caption & Colgroup -->
+<table>
+  <caption>Student Marks — Semester I</caption>
+  <colgroup>
+    <col>
+    <col style="background: rgba(56, 189, 248, 0.08);">
+    <col style="background: rgba(52, 211, 153, 0.08);">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Course</th>
+      <th>Credits</th>
+      <th>Marks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>HTML5 Fundamentals</td>
+      <td>3</td>
+      <td>92</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>Total</td>
+      <td>3</td>
+      <td>92</td>
+    </tr>
+  </tfoot>
+</table>
+
+<!-- 2. Horizontal Cell Merge with colspan -->
+<table style="width: 100%;">
+  <tr>
+    <th rowspan="2">Student</th>
+    <th colspan="2">Exam Scores</th>
+  </tr>
+  <tr>
+    <th>Math</th>
+    <th>Science</th>
+  </tr>
+  <tr>
+    <td>Ananya</td>
+    <td>94</td>
+    <td>91</td>
+  </tr>
+  <tr>
+    <td colspan="2">Total</td>
+    <td>185</td>
+  </tr>
+</table>
+
+<!-- 3. Vertical Cell Merge with rowspan -->
+<table style="width: 100%;">
+  <tr>
+    <th>Day</th>
+    <th>Time</th>
+    <th>Subject</th>
+  </tr>
+  <tr>
+    <td rowspan="2">Monday</td>
+    <td>9:00 AM</td>
+    <td>HTML &amp; CSS</td>
+  </tr>
+  <tr>
+    <td>11:00 AM</td>
+    <td>JavaScript</td>
+  </tr>
+</table>
+
+<!-- 4. Table Size using CSS width & height -->
+<table style="width: 85%;">
+  <tr style="height: 44px;">
+    <th style="width: 40%;">Module</th>
+    <th style="width: 60%;">Status</th>
+  </tr>
+  <tr style="height: 44px;">
+    <td>Tables</td>
+    <td>Complete</td>
+  </tr>
+</table>`,
         preview: `
-          <div class="mock-video">
-            <div class="mock-video-screen" id="mock-video-screen">
-              <button type="button" class="mock-video-play" id="mock-video-play" aria-label="Play or pause demo video">▶</button>
-              <span id="mock-video-status" style="margin-top:8px;font-family:var(--font-mono);font-size:0.72rem;color:#cbd5e1;">video.mp4 • Ready</span>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <!-- Main 10-Tag Semantic Table -->
+            <div class="table-wrap">
+              <table class="demo-table">
+                <caption>Student Marks — Semester I</caption>
+                <colgroup>
+                  <col />
+                  <col style="background: rgba(56, 189, 248, 0.08);" />
+                  <col style="background: rgba(52, 211, 153, 0.08);" />
+                </colgroup>
+                <thead>
+                  <tr><th>Course</th><th>Credits</th><th>Marks</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>HTML5 Fundamentals</td><td>3</td><td>92</td></tr>
+                  <tr><td>CSS3 Layouts</td><td>3</td><td>88</td></tr>
+                  <tr><td>JavaScript Basics</td><td>4</td><td>90</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td>Total</td><td>10</td><td>270</td></tr>
+                </tfoot>
+              </table>
             </div>
-            <div class="mock-video-controls">
-              <span id="mock-video-time">0:00 / 0:10</span>
-              <div class="mock-progress"><div class="mock-progress-bar" id="mock-progress-bar"></div></div>
-              <span>HD • CC</span>
+
+            <!-- 3 Separate Live Visual Previews: Colspan, Rowspan, Table Size -->
+            <div class="table-demos-grid">
+              <!-- Demo 1: Colspan -->
+              <div class="table-demo-card">
+                <div class="table-demo-title">colspan="2" <span>Student Scores</span></div>
+                <div class="table-wrap">
+                  <table class="demo-table">
+                    <thead>
+                      <tr>
+                        <th rowspan="2" style="vertical-align:middle;">Student</th>
+                        <th colspan="2" class="span-highlight">Exam Scores</th>
+                      </tr>
+                      <tr>
+                        <th style="text-align:center;">Math</th>
+                        <th style="text-align:center;">Science</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Ananya</td>
+                        <td style="text-align:center;">94</td>
+                        <td style="text-align:center;">91</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="2" class="span-highlight" style="text-align:right;">Total</td>
+                        <td style="text-align:center;color:#34d399;">185</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Demo 2: Rowspan -->
+              <div class="table-demo-card">
+                <div class="table-demo-title">rowspan="2" <span>Class Schedule</span></div>
+                <div class="table-wrap">
+                  <table class="demo-table">
+                    <thead>
+                      <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Subject</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td rowspan="2" class="rowspan-highlight">Monday</td>
+                        <td>9:00 AM</td>
+                        <td>HTML &amp; CSS</td>
+                      </tr>
+                      <tr>
+                        <td>11:00 AM</td>
+                        <td>JavaScript</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Demo 3: Table Size (Interactive) -->
+              <div class="table-demo-card">
+                <div class="table-demo-title">width &amp; height <span>Table Size Demo</span></div>
+                <div class="size-controls">
+                  <label for="tbl-width-slider" style="display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);color:var(--accent-cyan);">
+                    Width: <strong id="tbl-width-out" style="color:var(--accent-emerald);">85%</strong>
+                  </label>
+                  <input id="tbl-width-slider" type="range" min="60" max="100" value="85" style="flex:1;min-width:80px;accent-color:#38bdf8;" />
+                </div>
+                <div class="size-controls">
+                  <span>Row height:</span>
+                  <div class="size-toggle-group" id="tbl-height-toggles">
+                    <button type="button" class="size-btn" data-height="32px">Compact 32px</button>
+                    <button type="button" class="size-btn active" data-height="44px">Normal 44px</button>
+                    <button type="button" class="size-btn" data-height="60px">Tall 60px</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="demo-table" id="demo-size-table" style="width:85%;transition:width 0.15s ease;">
+                    <thead>
+                      <tr class="demo-size-row" style="height:44px;">
+                        <th style="width:45%;">Module</th>
+                        <th style="width:55%;">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="demo-size-row" style="height:44px;">
+                        <td>HTML Tables</td>
+                        <td style="color:#34d399;">Complete</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
         `
       },
-      // 11. a (NO rel attribute)
-      {
-        tag: '<a>',
-        name: 'Anchor / Hyperlink',
-        category: 'Text',
-        purpose: 'Creates a clickable hyperlink that navigates to another webpage, file, or page section.',
-        usage: 'Place the destination URL inside the href attribute.',
-        whereUsed: 'Navigation bars (Home, About, Contact), search results, and "Read More" links.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="14" y="14" width="332" height="34" rx="6" fill="#111827" stroke="#1f2937"/><text x="28" y="35" fill="#f8fafc" font-family="system-ui" font-size="11" font-weight="700">WebDocs</text><text x="150" y="35" fill="#38bdf8" font-family="system-ui" font-size="11" text-decoration="underline">Home</text><text x="200" y="35" fill="#38bdf8" font-family="system-ui" font-size="11" text-decoration="underline">Courses</text><text x="266" y="35" fill="#38bdf8" font-family="system-ui" font-size="11" text-decoration="underline">Contact</text><text x="24" y="76" fill="#94a3b8" font-family="monospace" font-size="10">Navbar links built with &lt;a href="..."&gt;</text></svg>`,
-        code: `<a href="https://example.com">Visit site</a>`,
-        preview: `
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
-            <a href="#top" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;text-decoration:none;font-size:0.84rem;font-weight:600;">
-              Jump to Top ↑
-            </a>
-            <a href="https://example.com" style="color:#cbd5e1;font-size:0.84rem;text-underline-offset:4px;">
-              Visit site
-            </a>
-          </div>
-        `
-      },
-      // 12. iframe (NO sandbox attribute)
-      {
-        tag: '<iframe>',
-        name: 'Inline Frame',
-        category: 'Media',
-        purpose: 'Embeds a separate HTML document inside the current webpage.',
-        usage: 'Use src for external pages or srcdoc for inline HTML snippets.',
-        whereUsed: 'Embedded Google Maps on Contact pages, YouTube video embeds, and live code previews.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="14" y="10" width="332" height="84" rx="8" fill="#111827" stroke="#334155"/><text x="26" y="27" fill="#94a3b8" font-family="system-ui" font-size="10">Contact Page (Parent)</text><rect x="26" y="36" width="308" height="48" rx="6" fill="#083344" stroke="#38bdf8" stroke-dasharray="4 2"/><circle cx="180" cy="54" r="7" fill="#34d399"/><text x="180" y="75" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="10">Embedded Map / Page (&lt;iframe&gt;)</text></svg>`,
-        code: `<iframe src="page.html"></iframe>`,
-        preview: `
-          <iframe srcdoc="${escapeHtml(IFRAME_SRCDOC)}" style="width:100%;height:110px;border:1px solid #334155;border-radius:8px;background:#0b0f19;"></iframe>
-        `
-      },
-      // 13. ul / ol / li
+      // 15. ul / ol / li
       {
         tag: '<ul> / <ol> / <li>',
         name: 'Lists (Unordered, Ordered & Description)',
@@ -1240,140 +1614,6 @@
           </div>
         `
       },
-      // 14. table (FULL WIDTH CARD WITH ALL 10 W3SCHOOLS/W3C TABLE TAGS)
-      {
-        tag: '<table>',
-        name: 'HTML Table Tags (All 10 Reference Tags)',
-        category: 'Structure',
-        fullWidth: true,
-        purpose: 'Organizes structured data into rows, columns, and semantic sections using all 10 standard HTML table tags.',
-        usage: 'Use tables for tabular data like marksheets, schedules, or financial summaries—never for whole-page layouts.',
-        whereUsed: 'Student marksheets, class timetables, pricing comparison matrices, and bank statements.',
-        exampleSvg: `<svg viewBox="0 0 540 86" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="86" fill="#0b1220"/><rect x="14" y="8" width="512" height="16" rx="4" fill="#0f172a" stroke="#1e293b"/><text x="26" y="19" fill="#38bdf8" font-family="monospace" font-size="9">&lt;caption&gt; Student Marks Summary</text><rect x="14" y="26" width="512" height="18" fill="#1e293b"/><text x="26" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">&lt;thead&gt; Course</text><text x="240" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">Credits</text><text x="390" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">Marks</text><rect x="14" y="44" width="512" height="18" fill="#111827" stroke="#1f2937"/><text x="26" y="56" fill="#cbd5e1" font-family="system-ui" font-size="10">&lt;tbody&gt; HTML5</text><text x="240" y="56" fill="#cbd5e1" font-family="system-ui" font-size="10">4</text><text x="390" y="56" fill="#34d399" font-family="system-ui" font-size="10">92</text><rect x="14" y="62" width="512" height="18" fill="#0f172a" stroke="#334155"/><text x="26" y="74" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="700">&lt;tfoot&gt; Total</text><text x="240" y="74" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">4</text><text x="390" y="74" fill="#34d399" font-family="system-ui" font-size="10" font-weight="700">92</text></svg>`,
-        companionLabel: 'All 10 HTML Table Tags',
-        companionTags: [
-          ['<table>', 'Defines a table'],
-          ['<th>', 'Defines a header cell in a table'],
-          ['<tr>', 'Defines a row in a table'],
-          ['<td>', 'Defines a cell in a table'],
-          ['<caption>', 'Defines a table caption'],
-          ['<colgroup>', 'Specifies a group of one or more columns in a table for formatting'],
-          ['<col>', 'Specifies column properties for each column within a <colgroup> element'],
-          ['<thead>', 'Groups the header content in a table'],
-          ['<tbody>', 'Groups the body content in a table'],
-          ['<tfoot>', 'Groups the footer content in a table']
-        ],
-        code: `<table>
-  <caption>Student Marks — Semester I</caption>
-  <colgroup>
-    <col>
-    <col style="background: rgba(56, 189, 248, 0.08);">
-    <col style="background: rgba(52, 211, 153, 0.08);">
-  </colgroup>
-  <thead>
-    <tr>
-      <th>Course</th>
-      <th>Credits</th>
-      <th>Marks</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>HTML5 Fundamentals</td>
-      <td>3</td>
-      <td>92</td>
-    </tr>
-    <tr>
-      <td>CSS3 Layouts</td>
-      <td>3</td>
-      <td>88</td>
-    </tr>
-  </tbody>
-  <tfoot>
-    <tr>
-      <td>Total</td>
-      <td>6</td>
-      <td>180</td>
-    </tr>
-  </tfoot>
-</table>`,
-        preview: `
-          <div class="table-wrap">
-            <table class="demo-table">
-              <caption>Student Marks — Semester I</caption>
-              <colgroup>
-                <col />
-                <col style="background: rgba(56, 189, 248, 0.08);" />
-                <col style="background: rgba(52, 211, 153, 0.08);" />
-              </colgroup>
-              <thead>
-                <tr><th>Course</th><th>Credits</th><th>Marks</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>HTML5 Fundamentals</td><td>3</td><td>92</td></tr>
-                <tr><td>CSS3 Layouts</td><td>3</td><td>88</td></tr>
-                <tr><td>JavaScript Basics</td><td>4</td><td>90</td></tr>
-              </tbody>
-              <tfoot>
-                <tr><td>Total</td><td>10</td><td>270</td></tr>
-              </tfoot>
-            </table>
-          </div>
-        `
-      },
-      // 15. form
-      {
-        tag: '<form>',
-        name: 'Form',
-        category: 'Forms',
-        purpose: 'Wraps input controls and submit buttons together to collect and validate user data.',
-        usage: 'Group related controls with <fieldset>/<legend>, label every field with <label>, and use <textarea> for multi-line input.',
-        whereUsed: 'Login forms, college admission portals, contact forms, and newsletter signups.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="70" y="8" width="220" height="88" rx="8" fill="#111827" stroke="#34d399" stroke-dasharray="4 2"/><text x="86" y="25" fill="#34d399" font-family="monospace" font-size="9">&lt;form&gt; Login Box</text><rect x="86" y="32" width="188" height="18" rx="4" fill="#080c14" stroke="#334155"/><text x="94" y="44" fill="#94a3b8" font-family="system-ui" font-size="9">Email</text><rect x="86" y="54" width="188" height="18" rx="4" fill="#080c14" stroke="#334155"/><text x="94" y="66" fill="#94a3b8" font-family="system-ui" font-size="9">Password</text><rect x="86" y="76" width="76" height="15" rx="4" fill="#34d399"/><text x="124" y="87" text-anchor="middle" fill="#052e16" font-family="system-ui" font-size="9" font-weight="700">Sign In</text></svg>`,
-        companionTags: [
-          ['<label>', 'Defines an accessible text label for a form control'],
-          ['<fieldset>', 'Groups related controls inside a form'],
-          ['<legend>', 'Defines a caption/title for a <fieldset>'],
-          ['<textarea>', 'Defines a multi-line text input area']
-        ],
-        code: `<form>
-  <fieldset>
-    <legend>Student Details</legend>
-    <label for="name">Name:</label>
-    <input id="name" type="text" required>
-    <label for="email">Email:</label>
-    <input id="email" type="email" required>
-    <label for="bio">Message:</label>
-    <textarea id="bio" rows="2" placeholder="Write a note..."></textarea>
-    <button type="submit">Submit</button>
-  </fieldset>
-</form>`,
-        preview: `
-          <form id="demo-form" style="display:flex;flex-direction:column;gap:8px;">
-            <fieldset style="border:1px solid #334155;border-radius:8px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:8px;">
-              <legend style="font-size:0.74rem;font-weight:700;color:#34d399;padding:0 6px;">Student Details</legend>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label for="demo-form-name" style="font-size:0.74rem;color:#cbd5e1;">Name</label>
-                  <input id="demo-form-name" class="demo-input" type="text" placeholder="Your name" required />
-                </div>
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <label for="demo-form-email" style="font-size:0.74rem;color:#cbd5e1;">Email</label>
-                  <input id="demo-form-email" class="demo-input" type="email" placeholder="you@email.com" required />
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                <label for="demo-form-msg" style="font-size:0.74rem;color:#cbd5e1;">Message</label>
-                <textarea id="demo-form-msg" class="demo-input" rows="2" placeholder="Write a short message..."></textarea>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                <button type="submit" class="demo-btn" style="background:#34d399;color:#052e16;">Submit</button>
-                <span id="demo-form-out" style="font-size:0.8rem;color:#34d399;display:none;"></span>
-              </div>
-            </fieldset>
-          </form>
-        `
-      },
       // 16. div
       {
         tag: '<div>',
@@ -1401,10 +1641,9 @@
 
     const grid = document.getElementById('cards-grid');
 
-    function renderCompanionTable(item) {
-      if (!item.companionTags || !item.companionTags.length) return '';
-      const heading = item.companionLabel || 'Companion Tags';
-      const rows = item.companionTags.map(([t, d]) => `
+    function renderCompanionTable(tags, heading) {
+      if (!tags || !tags.length) return '';
+      const rows = tags.map(([t, d]) => `
         <tr>
           <td>${escapeHtml(t)}</td>
           <td>${escapeHtml(d)}</td>
@@ -1416,7 +1655,7 @@
           <div class="table-wrap">
             <table class="demo-table companion-table">
               <thead>
-                <tr><th>Tag</th><th>Description</th></tr>
+                <tr><th>Tag / Attribute</th><th>Description</th></tr>
               </thead>
               <tbody>${rows}</tbody>
             </table>
@@ -1428,7 +1667,8 @@
     function renderCards() {
       grid.innerHTML = TAGS.map((item) => {
         const companionText = (item.companionTags || []).map(([t, d]) => `${t} ${d}`).join(' ');
-        const searchStr = `${item.tag} ${item.name} ${item.category} ${item.purpose} ${item.usage} ${item.whereUsed} ${companionText}`.toLowerCase();
+        const extraText = (item.extraCompanionTags || []).map(([t, d]) => `${t} ${d}`).join(' ');
+        const searchStr = `${item.tag} ${item.name} ${item.category} ${item.purpose} ${item.usage} ${item.whereUsed} ${companionText} ${extraText}`.toLowerCase();
         return `
           <article class="tag-card ${item.fullWidth ? 'full-width' : ''}" data-cat="${escapeHtml(item.category)}" data-search="${escapeHtml(searchStr)}">
             <div class="card-header">
@@ -1445,7 +1685,8 @@
                 <p><strong>Usage:</strong> ${escapeHtml(item.usage)}</p>
               </div>
 
-              ${renderCompanionTable(item)}
+              ${renderCompanionTable(item.companionTags, item.companionLabel || 'Companion Tags')}
+              ${renderCompanionTable(item.extraCompanionTags, item.extraCompanionLabel || 'Additional Attributes')}
 
               <div class="realworld-box">
                 <span class="realworld-label">Where It's Used</span>
@@ -1561,6 +1802,30 @@
         demoFormOut.style.display = 'inline';
       });
     }
+
+    // Live Table Size Demo (Width Slider & Row Height Toggles)
+    const tblWidthSlider = document.getElementById('tbl-width-slider');
+    const tblWidthOut = document.getElementById('tbl-width-out');
+    const demoSizeTable = document.getElementById('demo-size-table');
+    if (tblWidthSlider && tblWidthOut && demoSizeTable) {
+      tblWidthSlider.addEventListener('input', () => {
+        const val = `${tblWidthSlider.value}%`;
+        demoSizeTable.style.width = val;
+        tblWidthOut.textContent = val;
+      });
+    }
+
+    const heightBtns = Array.from(document.querySelectorAll('#tbl-height-toggles .size-btn'));
+    const demoSizeRows = Array.from(document.querySelectorAll('.demo-size-row'));
+    heightBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const h = btn.dataset.height;
+        heightBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        demoSizeRows.forEach((row) => {
+          row.style.height = h;
+        });
+      });
+    });
 
     // Clipboard Copy (execCommand fallback for iframe compatibility)
     function copyText(text) {
