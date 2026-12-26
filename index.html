@@ -544,6 +544,69 @@
       border-bottom: none;
     }
 
+    .demo-table tfoot td {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text-primary);
+      font-weight: 700;
+      border-top: 1px solid #334155;
+    }
+
+    .demo-table caption {
+      caption-side: top;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid #1e293b;
+    }
+
+    /* Companion Tags Reference Box */
+    .companion-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(129, 140, 248, 0.05);
+      border: 1px solid rgba(129, 140, 248, 0.24);
+      min-width: 0;
+    }
+
+    .companion-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-indigo);
+    }
+
+    .companion-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+    }
+
+    .companion-table th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-cyan);
+    }
+
+    .companion-table td:first-child {
+      font-family: var(--font-mono);
+      color: var(--accent-cyan);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
     /* Mock Video Player */
     .mock-video {
       border-radius: 10px;
@@ -945,9 +1008,15 @@
         name: 'Dropdown Select',
         category: 'Forms',
         purpose: 'Creates a compact dropdown menu containing <option> choices organized with optional <optgroup> groups.',
-        usage: 'Use <select> when users need to choose one option from a predefined list.',
+        usage: 'Use <select> when users need to choose one option from a predefined list, or <datalist> for searchable suggestions.',
         whereUsed: 'Course selectors on college portals, country/state pickers, and e-commerce sort filters.',
         exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="44" y="10" width="272" height="26" rx="5" fill="#111827" stroke="#34d399"/><text x="58" y="27" fill="#f8fafc" font-family="system-ui" font-size="11">Choose Course...</text><text x="296" y="27" fill="#34d399" font-family="system-ui" font-size="11">▾</text><rect x="44" y="38" width="272" height="56" rx="5" fill="#172033" stroke="#334155"/><rect x="46" y="40" width="268" height="18" fill="#38bdf8" fill-opacity="0.18"/><text x="58" y="53" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="600">B.Sc Computer Science</text><text x="58" y="70" fill="#cbd5e1" font-family="system-ui" font-size="10">BCA</text><text x="58" y="86" fill="#cbd5e1" font-family="system-ui" font-size="10">B.Com</text></svg>`,
+        companionTags: [
+          ['<select>', 'Defines a drop-down list'],
+          ['<optgroup>', 'Groups related options in a drop-down list'],
+          ['<option>', 'Defines an option inside a drop-down list'],
+          ['<datalist>', 'Provides pre-defined autocomplete options for an <input>']
+        ],
         code: `<label for="course">Select Course:</label>
 <select id="course">
   <optgroup label="Computing">
@@ -958,21 +1027,40 @@
     <option value="BBA">BBA</option>
     <option value="B.Com">B.Com</option>
   </optgroup>
-</select>`,
+</select>
+
+<label for="city">City (with datalist):</label>
+<input id="city" list="cities" placeholder="Type city...">
+<datalist id="cities">
+  <option value="Chennai">
+  <option value="Coimbatore">
+  <option value="Bengaluru">
+</datalist>`,
         preview: `
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-            <select id="demo-select" class="demo-input" style="max-width:240px;cursor:pointer;">
-              <option value="">-- Choose a course --</option>
-              <optgroup label="Computing">
-                <option value="B.Sc Computer Science">B.Sc Computer Science</option>
-                <option value="BCA">BCA</option>
-              </optgroup>
-              <optgroup label="Commerce">
-                <option value="BBA">BBA</option>
-                <option value="B.Com">B.Com</option>
-              </optgroup>
-            </select>
-            <span id="demo-select-out" style="font-family:var(--font-mono);font-size:0.78rem;color:#34d399;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.25);padding:4px 10px;border-radius:6px;">Selected: None</span>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+              <select id="demo-select" class="demo-input" style="max-width:240px;cursor:pointer;">
+                <option value="">-- Choose a course --</option>
+                <optgroup label="Computing">
+                  <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+                  <option value="BCA">BCA</option>
+                </optgroup>
+                <optgroup label="Commerce">
+                  <option value="BBA">BBA</option>
+                  <option value="B.Com">B.Com</option>
+                </optgroup>
+              </select>
+              <span id="demo-select-out" style="font-family:var(--font-mono);font-size:0.78rem;color:#34d399;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.25);padding:4px 10px;border-radius:6px;">Selected: None</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+              <input list="demo-cities" class="demo-input" style="max-width:240px;" placeholder="Type city (datalist)..." />
+              <datalist id="demo-cities">
+                <option value="Chennai"></option>
+                <option value="Coimbatore"></option>
+                <option value="Bengaluru"></option>
+              </datalist>
+              <span style="font-size:0.75rem;color:#94a3b8;">Searchable suggestions via <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;datalist&gt;</code></span>
+            </div>
           </div>
         `
       },
@@ -1000,12 +1088,23 @@
         name: 'Image',
         category: 'Media',
         purpose: 'Embeds a raster or vector image directly into the webpage.',
-        usage: 'Always provide src for the image path and alt for accessibility and fallback text.',
+        usage: 'Always provide src for the image path and alt for accessibility and fallback text. Wrap with <figure> and <figcaption> for captioned images.',
         whereUsed: 'Product photos on Amazon, profile avatars, campus banners, and video thumbnails.',
         exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="12" width="108" height="80" rx="8" fill="#1e1b4b" stroke="#38bdf8"/><circle cx="46" cy="36" r="10" fill="#38bdf8" opacity="0.5"/><path d="M18 78 L54 48 L82 70 L104 54 L126 80 L126 92 L18 92 Z" fill="#818cf8" opacity="0.65"/><text x="142" y="36" fill="#f8fafc" font-family="system-ui" font-size="13" font-weight="700">Product Card Photo</text><text x="142" y="54" fill="#94a3b8" font-family="monospace" font-size="10">src="campus.jpg"</text><text x="142" y="70" fill="#34d399" font-family="monospace" font-size="10">alt="Main building"</text></svg>`,
-        code: `<img src="image.jpg" alt="Description">`,
+        companionTags: [
+          ['<img>', 'Embeds an image into the document'],
+          ['<figure>', 'Wraps self-contained media such as images or diagrams'],
+          ['<figcaption>', 'Defines a caption for a <figure> element']
+        ],
+        code: `<figure>
+  <img src="image.jpg" alt="Main campus building">
+  <figcaption>Fig. 1 — Main Campus View</figcaption>
+</figure>`,
         preview: `
-          <img src="${OFFLINE_SVG_IMG}" alt="Offline SVG landscape illustration" style="width:100%;height:140px;object-fit:cover;border-radius:8px;display:block;border:1px solid #334155;" />
+          <figure style="margin:0;display:flex;flex-direction:column;gap:6px;">
+            <img src="${OFFLINE_SVG_IMG}" alt="Offline SVG landscape illustration" style="width:100%;height:140px;object-fit:cover;border-radius:8px;display:block;border:1px solid #334155;" />
+            <figcaption style="font-size:0.78rem;color:#94a3b8;text-align:center;">Fig. 1 — Captioned with <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;figcaption&gt;</code> inside <code style="color:#38bdf8;font-family:var(--font-mono);">&lt;figure&gt;</code></figcaption>
+          </figure>
         `
       },
       // 10. video
@@ -1014,10 +1113,19 @@
         name: 'Video Player',
         category: 'Media',
         purpose: 'Embeds a native video player directly into the webpage without plugins.',
-        usage: 'Include the controls attribute so users can play, pause, seek, and adjust volume.',
+        usage: 'Include controls for playback UI, <source> for multiple formats, and <track> for captions or subtitles.',
         whereUsed: 'Online course lectures, product walkthrough demos, and social media video feeds.',
         exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="10" width="324" height="62" rx="6" fill="#172033" stroke="#334155"/><circle cx="180" cy="41" r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><polygon points="175,33 175,49 189,41" fill="#f8fafc"/><rect x="18" y="76" width="324" height="18" rx="4" fill="#111827"/><rect x="30" y="83" width="210" height="4" rx="2" fill="#334155"/><rect x="30" y="83" width="105" height="4" rx="2" fill="#38bdf8"/><text x="256" y="89" fill="#94a3b8" font-family="monospace" font-size="9">controls</text></svg>`,
-        code: `<video src="video.mp4" controls></video>`,
+        companionTags: [
+          ['<video>', 'Embeds a video player in the page'],
+          ['<source>', 'Specifies multiple media sources (MP4, WebM) for browser fallback'],
+          ['<track>', 'Defines text tracks (captions, subtitles) for media elements']
+        ],
+        code: `<video controls>
+  <source src="video.mp4" type="video/mp4">
+  <source src="video.webm" type="video/webm">
+  <track src="captions.vtt" kind="captions" srclang="en" label="English">
+</video>`,
         preview: `
           <div class="mock-video">
             <div class="mock-video-screen" id="mock-video-screen">
@@ -1027,7 +1135,7 @@
             <div class="mock-video-controls">
               <span id="mock-video-time">0:00 / 0:10</span>
               <div class="mock-progress"><div class="mock-progress-bar" id="mock-progress-bar"></div></div>
-              <span>HD</span>
+              <span>HD • CC</span>
             </div>
           </div>
         `
@@ -1070,12 +1178,20 @@
       // 13. ul / ol / li
       {
         tag: '<ul> / <ol> / <li>',
-        name: 'Lists (Unordered & Ordered)',
+        name: 'Lists (Unordered, Ordered & Description)',
         category: 'Structure',
-        purpose: 'Groups related items as bullet points (<ul>) or numbered steps (<ol>), with each item inside <li>.',
-        usage: 'Use <ul> when item order does not matter and <ol> when sequence matters.',
-        whereUsed: 'Feature checklists, navigation menus, step-by-step admission guides, and recipe instructions.',
+        purpose: 'Groups related items as bullet points (<ul>), numbered steps (<ol>), or term-description pairs (<dl>).',
+        usage: 'Use <ul> when order does not matter, <ol> for sequences, and <dl> for glossaries or key-value pairs.',
+        whereUsed: 'Feature checklists, navigation menus, step-by-step admission guides, and syllabus glossaries.',
         exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="14" y="12" width="158" height="80" rx="6" fill="#111827" stroke="#1f2937"/><text x="26" y="29" fill="#38bdf8" font-family="monospace" font-size="10">&lt;ul&gt; Features</text><circle cx="30" cy="46" r="3" fill="#34d399"/><text x="40" y="50" fill="#cbd5e1" font-family="system-ui" font-size="10">Free Hosting</text><circle cx="30" cy="64" r="3" fill="#34d399"/><text x="40" y="68" fill="#cbd5e1" font-family="system-ui" font-size="10">SSL Included</text><circle cx="30" cy="82" r="3" fill="#34d399"/><text x="40" y="86" fill="#cbd5e1" font-family="system-ui" font-size="10">24/7 Support</text><rect x="188" y="12" width="158" height="80" rx="6" fill="#111827" stroke="#1f2937"/><text x="200" y="29" fill="#818cf8" font-family="monospace" font-size="10">&lt;ol&gt; Steps</text><text x="200" y="50" fill="#f8fafc" font-family="monospace" font-size="10">1. Sign up</text><text x="200" y="68" fill="#f8fafc" font-family="monospace" font-size="10">2. Verify email</text><text x="200" y="86" fill="#f8fafc" font-family="monospace" font-size="10">3. Deploy site</text></svg>`,
+        companionTags: [
+          ['<ul>', 'Defines an unordered (bulleted) list'],
+          ['<ol>', 'Defines an ordered (numbered) list'],
+          ['<li>', 'Defines a list item inside <ul> or <ol>'],
+          ['<dl>', 'Defines a description list'],
+          ['<dt>', 'Defines a term/name in a description list'],
+          ['<dd>', 'Describes the term in a description list']
+        ],
         code: `<ul>
   <li>HTML5</li>
   <li>CSS3</li>
@@ -1086,9 +1202,16 @@
   <li>Write code</li>
   <li>Test in browser</li>
   <li>Deploy online</li>
-</ol>`,
+</ol>
+
+<dl>
+  <dt>HTML</dt>
+  <dd>Defines webpage structure.</dd>
+  <dt>CSS</dt>
+  <dd>Styles layout and colors.</dd>
+</dl>`,
         preview: `
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;font-size:0.84rem;color:#cbd5e1;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;font-size:0.82rem;color:#cbd5e1;">
             <div style="background:#111827;border:1px solid #1f2937;border-radius:8px;padding:10px;">
               <div style="font-family:var(--font-mono);font-size:0.72rem;color:#38bdf8;margin-bottom:6px;">&lt;ul&gt; (Bullets)</div>
               <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;">
@@ -1105,43 +1228,95 @@
                 <li>Deploy site</li>
               </ol>
             </div>
+            <div style="background:#111827;border:1px solid #1f2937;border-radius:8px;padding:10px;">
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:#34d399;margin-bottom:6px;">&lt;dl&gt; (Glossary)</div>
+              <dl style="margin:0;display:flex;flex-direction:column;gap:3px;">
+                <dt style="font-weight:700;color:#f8fafc;">HTML</dt>
+                <dd style="margin:0 0 4px 10px;color:#94a3b8;font-size:0.76rem;">Page structure</dd>
+                <dt style="font-weight:700;color:#f8fafc;">CSS</dt>
+                <dd style="margin:0 0 0 10px;color:#94a3b8;font-size:0.76rem;">Visual styling</dd>
+              </dl>
+            </div>
           </div>
         `
       },
-      // 14. table
+      // 14. table (FULL WIDTH CARD WITH ALL 10 W3SCHOOLS/W3C TABLE TAGS)
       {
         tag: '<table>',
-        name: 'Data Table',
+        name: 'HTML Table Tags (All 10 Reference Tags)',
         category: 'Structure',
-        purpose: 'Organizes structured data into rows and columns using <thead>, <tbody>, <tr>, <th>, and <td>.',
-        usage: 'Use tables for tabular data like marksheets or schedules, never for whole-page layouts.',
+        fullWidth: true,
+        purpose: 'Organizes structured data into rows, columns, and semantic sections using all 10 standard HTML table tags.',
+        usage: 'Use tables for tabular data like marksheets, schedules, or financial summaries—never for whole-page layouts.',
         whereUsed: 'Student marksheets, class timetables, pricing comparison matrices, and bank statements.',
-        exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="18" y="14" width="324" height="22" fill="#1e293b"/><text x="34" y="29" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="700">Subject</text><text x="180" y="29" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="700">Marks</text><text x="275" y="29" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="700">Grade</text><rect x="18" y="36" width="324" height="26" fill="#111827" stroke="#1f2937"/><text x="34" y="53" fill="#e2e8f0" font-family="system-ui" font-size="10">HTML5</text><text x="180" y="53" fill="#e2e8f0" font-family="system-ui" font-size="10">92</text><text x="275" y="53" fill="#34d399" font-family="system-ui" font-size="10">A+</text><rect x="18" y="62" width="324" height="26" fill="#0f172a" stroke="#1f2937"/><text x="34" y="79" fill="#cbd5e1" font-family="system-ui" font-size="10">CSS3</text><text x="180" y="79" fill="#cbd5e1" font-family="system-ui" font-size="10">88</text><text x="275" y="79" fill="#34d399" font-family="system-ui" font-size="10">A</text></svg>`,
+        exampleSvg: `<svg viewBox="0 0 540 86" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="86" fill="#0b1220"/><rect x="14" y="8" width="512" height="16" rx="4" fill="#0f172a" stroke="#1e293b"/><text x="26" y="19" fill="#38bdf8" font-family="monospace" font-size="9">&lt;caption&gt; Student Marks Summary</text><rect x="14" y="26" width="512" height="18" fill="#1e293b"/><text x="26" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">&lt;thead&gt; Course</text><text x="240" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">Credits</text><text x="390" y="38" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">Marks</text><rect x="14" y="44" width="512" height="18" fill="#111827" stroke="#1f2937"/><text x="26" y="56" fill="#cbd5e1" font-family="system-ui" font-size="10">&lt;tbody&gt; HTML5</text><text x="240" y="56" fill="#cbd5e1" font-family="system-ui" font-size="10">4</text><text x="390" y="56" fill="#34d399" font-family="system-ui" font-size="10">92</text><rect x="14" y="62" width="512" height="18" fill="#0f172a" stroke="#334155"/><text x="26" y="74" fill="#38bdf8" font-family="system-ui" font-size="10" font-weight="700">&lt;tfoot&gt; Total</text><text x="240" y="74" fill="#f8fafc" font-family="system-ui" font-size="10" font-weight="700">4</text><text x="390" y="74" fill="#34d399" font-family="system-ui" font-size="10" font-weight="700">92</text></svg>`,
+        companionLabel: 'All 10 HTML Table Tags',
+        companionTags: [
+          ['<table>', 'Defines a table'],
+          ['<th>', 'Defines a header cell in a table'],
+          ['<tr>', 'Defines a row in a table'],
+          ['<td>', 'Defines a cell in a table'],
+          ['<caption>', 'Defines a table caption'],
+          ['<colgroup>', 'Specifies a group of one or more columns in a table for formatting'],
+          ['<col>', 'Specifies column properties for each column within a <colgroup> element'],
+          ['<thead>', 'Groups the header content in a table'],
+          ['<tbody>', 'Groups the body content in a table'],
+          ['<tfoot>', 'Groups the footer content in a table']
+        ],
         code: `<table>
+  <caption>Student Marks — Semester I</caption>
+  <colgroup>
+    <col>
+    <col style="background: rgba(56, 189, 248, 0.08);">
+    <col style="background: rgba(52, 211, 153, 0.08);">
+  </colgroup>
   <thead>
     <tr>
-      <th>Tag</th>
-      <th>Display</th>
+      <th>Course</th>
+      <th>Credits</th>
+      <th>Marks</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>&lt;div&gt;</td>
-      <td>Block</td>
+      <td>HTML5 Fundamentals</td>
+      <td>3</td>
+      <td>92</td>
+    </tr>
+    <tr>
+      <td>CSS3 Layouts</td>
+      <td>3</td>
+      <td>88</td>
     </tr>
   </tbody>
+  <tfoot>
+    <tr>
+      <td>Total</td>
+      <td>6</td>
+      <td>180</td>
+    </tr>
+  </tfoot>
 </table>`,
         preview: `
           <div class="table-wrap">
             <table class="demo-table">
+              <caption>Student Marks — Semester I</caption>
+              <colgroup>
+                <col />
+                <col style="background: rgba(56, 189, 248, 0.08);" />
+                <col style="background: rgba(52, 211, 153, 0.08);" />
+              </colgroup>
               <thead>
-                <tr><th>Tag</th><th>Display</th><th>Role</th></tr>
+                <tr><th>Course</th><th>Credits</th><th>Marks</th></tr>
               </thead>
               <tbody>
-                <tr><td style="font-family:var(--font-mono);color:#38bdf8;">&lt;div&gt;</td><td>Block</td><td>Container</td></tr>
-                <tr><td style="font-family:var(--font-mono);color:#38bdf8;">&lt;span&gt;</td><td>Inline</td><td>Text wrapper</td></tr>
-                <tr><td style="font-family:var(--font-mono);color:#38bdf8;">&lt;a&gt;</td><td>Inline</td><td>Hyperlink</td></tr>
+                <tr><td>HTML5 Fundamentals</td><td>3</td><td>92</td></tr>
+                <tr><td>CSS3 Layouts</td><td>3</td><td>88</td></tr>
+                <tr><td>JavaScript Basics</td><td>4</td><td>90</td></tr>
               </tbody>
+              <tfoot>
+                <tr><td>Total</td><td>10</td><td>270</td></tr>
+              </tfoot>
             </table>
           </div>
         `
@@ -1152,24 +1327,50 @@
         name: 'Form',
         category: 'Forms',
         purpose: 'Wraps input controls and submit buttons together to collect and validate user data.',
-        usage: 'Place related <input>, <select>, and <button> elements inside <form>.',
+        usage: 'Group related controls with <fieldset>/<legend>, label every field with <label>, and use <textarea> for multi-line input.',
         whereUsed: 'Login forms, college admission portals, contact forms, and newsletter signups.',
         exampleSvg: `<svg viewBox="0 0 360 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="104" fill="#0b1220"/><rect x="70" y="8" width="220" height="88" rx="8" fill="#111827" stroke="#34d399" stroke-dasharray="4 2"/><text x="86" y="25" fill="#34d399" font-family="monospace" font-size="9">&lt;form&gt; Login Box</text><rect x="86" y="32" width="188" height="18" rx="4" fill="#080c14" stroke="#334155"/><text x="94" y="44" fill="#94a3b8" font-family="system-ui" font-size="9">Email</text><rect x="86" y="54" width="188" height="18" rx="4" fill="#080c14" stroke="#334155"/><text x="94" y="66" fill="#94a3b8" font-family="system-ui" font-size="9">Password</text><rect x="86" y="76" width="76" height="15" rx="4" fill="#34d399"/><text x="124" y="87" text-anchor="middle" fill="#052e16" font-family="system-ui" font-size="9" font-weight="700">Sign In</text></svg>`,
+        companionTags: [
+          ['<label>', 'Defines an accessible text label for a form control'],
+          ['<fieldset>', 'Groups related controls inside a form'],
+          ['<legend>', 'Defines a caption/title for a <fieldset>'],
+          ['<textarea>', 'Defines a multi-line text input area']
+        ],
         code: `<form>
-  <input type="text" required>
-  <input type="email" required>
-  <button type="submit">Submit</button>
+  <fieldset>
+    <legend>Student Details</legend>
+    <label for="name">Name:</label>
+    <input id="name" type="text" required>
+    <label for="email">Email:</label>
+    <input id="email" type="email" required>
+    <label for="bio">Message:</label>
+    <textarea id="bio" rows="2" placeholder="Write a note..."></textarea>
+    <button type="submit">Submit</button>
+  </fieldset>
 </form>`,
         preview: `
           <form id="demo-form" style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
-              <input id="demo-form-name" class="demo-input" type="text" placeholder="Your name" required />
-              <input id="demo-form-email" class="demo-input" type="email" placeholder="you@email.com" required />
-            </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-              <button type="submit" class="demo-btn" style="background:#34d399;color:#052e16;">Submit</button>
-              <span id="demo-form-out" style="font-size:0.8rem;color:#34d399;display:none;"></span>
-            </div>
+            <fieldset style="border:1px solid #334155;border-radius:8px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:8px;">
+              <legend style="font-size:0.74rem;font-weight:700;color:#34d399;padding:0 6px;">Student Details</legend>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <label for="demo-form-name" style="font-size:0.74rem;color:#cbd5e1;">Name</label>
+                  <input id="demo-form-name" class="demo-input" type="text" placeholder="Your name" required />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <label for="demo-form-email" style="font-size:0.74rem;color:#cbd5e1;">Email</label>
+                  <input id="demo-form-email" class="demo-input" type="email" placeholder="you@email.com" required />
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <label for="demo-form-msg" style="font-size:0.74rem;color:#cbd5e1;">Message</label>
+                <textarea id="demo-form-msg" class="demo-input" rows="2" placeholder="Write a short message..."></textarea>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <button type="submit" class="demo-btn" style="background:#34d399;color:#052e16;">Submit</button>
+                <span id="demo-form-out" style="font-size:0.8rem;color:#34d399;display:none;"></span>
+              </div>
+            </fieldset>
           </form>
         `
       },
@@ -1200,9 +1401,34 @@
 
     const grid = document.getElementById('cards-grid');
 
+    function renderCompanionTable(item) {
+      if (!item.companionTags || !item.companionTags.length) return '';
+      const heading = item.companionLabel || 'Companion Tags';
+      const rows = item.companionTags.map(([t, d]) => `
+        <tr>
+          <td>${escapeHtml(t)}</td>
+          <td>${escapeHtml(d)}</td>
+        </tr>
+      `).join('');
+      return `
+        <div class="companion-box">
+          <span class="companion-label">${escapeHtml(heading)}</span>
+          <div class="table-wrap">
+            <table class="demo-table companion-table">
+              <thead>
+                <tr><th>Tag</th><th>Description</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCards() {
       grid.innerHTML = TAGS.map((item) => {
-        const searchStr = `${item.tag} ${item.name} ${item.category} ${item.purpose} ${item.usage} ${item.whereUsed}`.toLowerCase();
+        const companionText = (item.companionTags || []).map(([t, d]) => `${t} ${d}`).join(' ');
+        const searchStr = `${item.tag} ${item.name} ${item.category} ${item.purpose} ${item.usage} ${item.whereUsed} ${companionText}`.toLowerCase();
         return `
           <article class="tag-card ${item.fullWidth ? 'full-width' : ''}" data-cat="${escapeHtml(item.category)}" data-search="${escapeHtml(searchStr)}">
             <div class="card-header">
@@ -1218,6 +1444,8 @@
                 <p><strong>Purpose:</strong> ${escapeHtml(item.purpose)}</p>
                 <p><strong>Usage:</strong> ${escapeHtml(item.usage)}</p>
               </div>
+
+              ${renderCompanionTable(item)}
 
               <div class="realworld-box">
                 <span class="realworld-label">Where It's Used</span>
